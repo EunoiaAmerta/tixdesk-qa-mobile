@@ -1,0 +1,46 @@
+# TC-MOB-003 — End User buat tiket baru, lalu muncul di daftar (user perspective).
+# Terdiri dari dua bagian: buat tiket → lalu cek daftar.
+# Hanya berjalan jika sesi End User sudah aktif (diurus oleh session-user.yaml).
+# TICKET_QUERY dibawa lewat env run.sh: -e TICKET_QUERY="MOB-QA-$(date +%s)"
+# Bisa juga langsung memakai ${TICKET_QUERY} di dalam flow.
+appId: com.tixdesk.app
+---
+# 1. Pastikan sesi End User aktif (login jika perlu, logout agent kalau perlu)
+- runFlow: ../../subflows/session-user.yaml
+# 2. Navigasi ke form buat tiket (dari Ticket Dashboard)
+# Selector 'Create Ticket' biasanya label FAB atau button di header Dashboard.
+- tapOn:
+    text: "Create Ticket"
+- extendedWaitUntil:
+    visible: "Ticket Information"
+    timeout: 15000
+# 3. Isi form
+- tapOn:
+    text: "Ticket title"
+- inputText: ${TICKET_QUERY}
+- tapOn:
+    text: "Description"
+- inputText: "QA test ticket created at ${TICKET_QUERY}"
+- tapOn:
+    text: "Category"
+- tapOn:
+    text: "Hardware"
+- tapOn:
+    text: "Priority"
+- tapOn:
+    text: "Medium"
+- tapOn:
+    text: "Save Changes"
+# 4. Tunggu kembali ke Dashboard atau muncul toast success
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 15000
+# 5. Verifikasi tiket muncul di daftar (masuk ke tab All My Tickets)
+# Setelah create, biasanya kembali ke Dashboard yang sudah punya list kartu.
+# Kita scrollUntilVisible judul tiket.
+- scrollUntilVisible:
+    element: ${TICKET_QUERY}
+    direction: DOWN
+    timeout: 20000
+- assertVisible: ${TICKET_QUERY}
+# Selesai — tiket sudah terbuat dan terlihat di daftar.
