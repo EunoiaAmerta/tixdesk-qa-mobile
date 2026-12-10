@@ -11,9 +11,19 @@ if [[ -f .env ]]; then
   set +a
 fi
 
-: "${MAESTRO_EMAIL:?MAESTRO_EMAIL belum diset}"
-: "${MAESTRO_PASSWORD:?MAESTRO_PASSWORD belum diset}"
-
 flow="${1:-flows/auth/login-success.yaml}"
 shift || true
+
+# Flow negatif memakai kredensial palsu, jadi tidak perlu akun sungguhan.
+# Flow lain wajib punya keduanya agar tidak gagal di tengah jalan.
+case "$flow" in
+  *login-failure*)
+    export MAESTRO_EMAIL="${MAESTRO_EMAIL:-qa.flow@example.com}"
+    export MAESTRO_PASSWORD="${MAESTRO_PASSWORD:-dummy}"
+    ;;
+  *)
+    : "${MAESTRO_EMAIL:?MAESTRO_EMAIL belum diset (export atau isi .env)}"
+    : "${MAESTRO_PASSWORD:?MAESTRO_PASSWORD belum diset (export atau isi .env)}"
+    ;;
+esac
 exec maestro test "$flow" "$@"
