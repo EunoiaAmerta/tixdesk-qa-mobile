@@ -4,6 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Maestro dipasang di ~/.maestro/bin dan belum tentu ada di PATH sesi non-login.
+if ! command -v maestro >/dev/null 2>&1 && [[ -x "$HOME/.maestro/bin/maestro" ]]; then
+  export PATH="$HOME/.maestro/bin:$PATH"
+fi
+
 if [[ -f .env ]]; then
   set -a
   # shellcheck disable=SC1091
