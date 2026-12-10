@@ -31,4 +31,13 @@ case "$flow" in
     : "${MAESTRO_PASSWORD:?MAESTRO_PASSWORD belum diset (export atau isi .env)}"
     ;;
 esac
+
+# Flow yang menyentuh peran agent butuh akun kedua: klaim, state machine, chat staf,
+# dan flow yang sengaja berganti peran di satu perangkat.
+case "$flow" in
+  *agent*|*state/*|*chat/*)
+    : "${MAESTRO_AGENT_EMAIL:?MAESTRO_AGENT_EMAIL belum diset (akun Agent di .env)}"
+    : "${MAESTRO_AGENT_PASSWORD:?MAESTRO_AGENT_PASSWORD belum diset (akun Agent di .env)}"
+    ;;
+esac
 exec maestro test "$flow" "$@"

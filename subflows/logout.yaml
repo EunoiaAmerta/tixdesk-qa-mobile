@@ -1,0 +1,16 @@
+# Logout dari dashboard: nav Account -> Logout -> konfirmasi.
+# Teks diverifikasi pada APK debug di perangkat fisik (Redmi, Android 13).
+appId: com.tixdesk.app
+---
+- tapOn: "Account"
+- extendedWaitUntil:
+    visible: "Logout"
+    timeout: 20000
+- tapOn: "Logout"
+- extendedWaitUntil:
+    visible: "Yes, Log Out"
+    timeout: 20000
+- tapOn: "Yes, Log Out"
+- extendedWaitUntil:
+    visible: "SIGN IN"
+    timeout: 40000

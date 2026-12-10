@@ -1,0 +1,13 @@
+# Fondasi multi-akun: satu perangkat, dua peran, bolak-balik tanpa reset aplikasi.
+# Membuktikan subflow sesi bisa berganti peran dengan logout/login otomatis.
+appId: com.tixdesk.app
+---
+- launchApp:
+    permissions:
+      notifications: allow
+- runFlow: ../../subflows/session-user.yaml
+- assertVisible: "Ticket Dashboard"
+- runFlow: ../../subflows/session-agent.yaml
+- assertVisible: "(Agent Console|Lead Agent Console)"
+- runFlow: ../../subflows/session-user.yaml
+- assertVisible: "Ticket Dashboard"

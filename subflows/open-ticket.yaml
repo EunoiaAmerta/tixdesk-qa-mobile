@@ -1,0 +1,18 @@
+# Membuka tiket dari daftar berdasarkan judul (harus unik per run).
+appId: com.tixdesk.app
+env:
+  TICKET_QUERY: "MOB-QA ticket"
+---
+- tapOn:
+    text: "View all"
+    optional: true
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: ${TICKET_QUERY}
+    direction: DOWN
+    timeout: 30000
+- tapOn: ${TICKET_QUERY}
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000

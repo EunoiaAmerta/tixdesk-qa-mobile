@@ -1,16 +1,9 @@
-# TC-MOB-001 — login kredensial valid membuka beranda.
-#
-# Assert pasca-login sengaja memakai "SIGN IN tidak lagi terlihat" agar tidak
-# bergantung pada teks beranda yang bisa berubah. Ganti dengan assert layar
-# tujuan setelah flow ini pertama kali dijalankan di perangkat nyata.
+# TC-MOB-001 — login kredensial valid membuka beranda End User.
 appId: com.tixdesk.app
-env:
-  EMAIL: ${MAESTRO_EMAIL}
-  PASSWORD: ${MAESTRO_PASSWORD}
 ---
 - launchApp:
     clearState: true
     permissions:
       notifications: allow
-- runFlow: ../../subflows/login.yaml
-- assertNotVisible: "SIGN IN"
+- runFlow: ../../subflows/session-user.yaml
+- assertVisible: "Ticket Dashboard"

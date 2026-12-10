@@ -1,0 +1,24 @@
+# Memastikan sesi Agent aktif (kredensial agent, bukan end user).
+appId: com.tixdesk.app
+---
+- runFlow:
+    when:
+      visible: "Ticket Dashboard"
+    file: logout.yaml
+- runFlow:
+    when:
+      visible: "SIGN IN"
+    commands:
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Email"
+          timeout: 20000
+      - tapOn: "Email"
+      - inputText: ${MAESTRO_AGENT_EMAIL}
+      - tapOn: "Password"
+      - inputText: ${MAESTRO_AGENT_PASSWORD}
+      - hideKeyboard
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "(Agent Console|Lead Agent Console)"
+          timeout: 60000

@@ -1,0 +1,25 @@
+# Memastikan sesi End User aktif. Satu perangkat dipakai bergantian peran:
+# kalau sedang di dashboard agent, logout dulu; kalau di layar login, isi kredensial.
+appId: com.tixdesk.app
+---
+- runFlow:
+    when:
+      visible: "(Agent Console|Lead Agent Console)"
+    file: logout.yaml
+- runFlow:
+    when:
+      visible: "SIGN IN"
+    commands:
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Email"
+          timeout: 20000
+      - tapOn: "Email"
+      - inputText: ${MAESTRO_EMAIL}
+      - tapOn: "Password"
+      - inputText: ${MAESTRO_PASSWORD}
+      - hideKeyboard
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Ticket Dashboard"
+          timeout: 60000
