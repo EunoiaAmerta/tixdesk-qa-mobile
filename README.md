@@ -58,6 +58,20 @@ docs/TROUBLESHOOTING.md
 5. Selector memakai teks yang benar-benar ada di aplikasi (`Email`, `Password`,
    `SIGN IN`), bukan tebakan.
 
+## Diverifikasi ke perangkat nyata
+
+Percobaan pertama di laptop Arch (emulator AVD `tixdesk_api34`, API 34, x86_64):
+aplikasi berhasil dipasang, layar sambutan tampil dengan tombol `SIGN IN`/`SIGN UP`,
+dan subflow login sudah disesuaikan dengan struktur itu. Eksekusi penuh belum
+lulus karena emulator kehabisan sumber daya (RAM/disk) di mesin tersebut — lihat
+`docs/TROUBLESHOOTING.md`.
+
+Build APK yang benar untuk emulator x86_64:
+
+```bash
+flutter build apk --debug --target-platform android-x64
+```
+
 ## Batasan yang diketahui
 
 - Push notification FCM dan typing indicator SignalR tetap manual (butuh Play

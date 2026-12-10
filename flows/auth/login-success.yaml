@@ -10,5 +10,7 @@ env:
 ---
 - launchApp:
     clearState: true
+    permissions:
+      notifications: allow
 - runFlow: ../../subflows/login.yaml
 - assertNotVisible: "SIGN IN"

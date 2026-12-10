@@ -1,9 +1,20 @@
 # Subflow login bersama. Dipanggil dengan env EMAIL / PASSWORD.
-# Label mengikuti string asli di lib/features/auth/presentation/pages/auth_page.dart:
-#   "Email", "Password", "SIGN IN"
+#
+# Struktur UI yang terverifikasi di emulator (2.13.0, APK debug x86_64):
+#   1. Layar sambutan menampilkan dua tombol: "SIGN IN" dan "SIGN UP"
+#      (Flutter mengeksposnya sebagai accessibilityText, bukan text Android).
+#   2. Form login baru muncul setelah "SIGN IN" ditekan, dengan field "Email"
+#      dan "Password" serta tombol "SIGN IN".
 appId: com.tixdesk.app
 ---
-- assertVisible: "SIGN IN"
+- extendedWaitUntil:
+    visible: "SIGN IN"
+    timeout: 20000
+- tapOn:
+    text: "SIGN IN"
+- extendedWaitUntil:
+    visible: "Email"
+    timeout: 15000
 - tapOn:
     text: "Email"
 - inputText: ${EMAIL}
