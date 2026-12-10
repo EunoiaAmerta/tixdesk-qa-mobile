@@ -68,6 +68,15 @@ docs/TROUBLESHOOTING.md
 5. Selector memakai teks yang benar-benar ada di aplikasi (`Email`, `Password`,
    `SIGN IN`), bukan tebakan.
 
+## Alur kerja dua mesin
+
+Repo ini dipegang di dua tempat dan disinkronkan lewat Git:
+
+- **server (graha)** — tempat mengedit dan `git push`
+- **laptop (kratos)** — clone `git@github.com:EunoiaAmerta/tixdesk-qa-mobile.git`, cukup `git pull --ff-only` sebelum run
+
+Kredensial ada di `.env` masing-masing mesin (gitignored), tidak ikut tersinkron.
+
 ## Diverifikasi ke perangkat nyata
 
 Percobaan pertama di laptop Arch (emulator AVD `tixdesk_api34`, API 34, x86_64):

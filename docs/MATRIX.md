@@ -3,7 +3,10 @@
 Sumber: worksheet *Master Manual Testing & QA Plan*, tab `04. TC - Mobile App (Android)`.
 
 Fondasi yang sudah ada: **2 flow login**. TC-MOB-002 **sudah lulus di perangkat fisik**
-(Redmi/`RRCX90826FH`, APK debug arm64, backend dev). TC-MOB-001 menunggu kredensial asli. Sisanya mengikuti fase di
+(Redmi/`RRCX90826FH`, APK debug arm64, backend dev).
+TC-MOB-001 juga lulus. Perpindahan peran dalam satu perangkat
+(`flows/auth/switch-user-to-agent.yaml`: user -> agent -> user) terverifikasi:
+48 langkah COMPLETED, 0 FAILED. Sisanya mengikuti fase di
 `tixdesk-qa-automation/docs/MOBILE_MAESTRO_PLAN.md`.
 
 Empat kasus diblokir fitur yang belum ada di aplikasi (ditandai `# SKIP` + bug ID),
