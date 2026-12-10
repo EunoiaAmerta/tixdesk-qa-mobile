@@ -15,9 +15,9 @@ appId: com.tixdesk.app
           visible: "Email"
           timeout: 20000
       - tapOn: "Email"
-      - inputText: ${MAESTRO_EMAIL}
+      - inputText: ${MAESTRO_USER_EMAIL}
       - tapOn: "Password"
-      - inputText: ${MAESTRO_PASSWORD}
+      - inputText: ${MAESTRO_USER_PASSWORD}
       - hideKeyboard
       - tapOn: "SIGN IN"
       - extendedWaitUntil:

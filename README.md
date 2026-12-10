@@ -27,14 +27,24 @@ perangkat** — mesin pengembangan belum punya Android SDK/emulator.
 ## Menjalankan
 
 ```bash
-cp .env.example .env      # isi MAESTRO_EMAIL & MAESTRO_PASSWORD
+cp .env.example .env      # isi 4 kunci: MAESTRO_USER_* dan MAESTRO_AGENT_*
 ./scripts/run.sh                                  # login sukses
 ./scripts/run.sh flows/auth/login-failure.yaml    # login gagal
 maestro studio                                    # inspeksi elemen di perangkat
 ```
 
-Kredensial hanya dibaca dari environment/`.env` yang **gitignored**. Tidak ada
-akun yang ditulis di repositori.
+Isi `.env` tanpa tanda kutip dan tanpa spasi di sekitar `=`:
+
+```
+MAESTRO_USER_EMAIL=enduser@example.com      # pelapor
+MAESTRO_USER_PASSWORD=***
+MAESTRO_AGENT_EMAIL=agent@example.com       # pemegang antrean divisi
+MAESTRO_AGENT_PASSWORD=***
+```
+
+Nama lama `MAESTRO_EMAIL`/`MAESTRO_PASSWORD` masih dipetakan otomatis ke peran
+User. Kredensial hanya dibaca dari environment/`.env` yang **gitignored**; tidak
+ada akun yang ditulis di repositori.
 
 ## Struktur
 

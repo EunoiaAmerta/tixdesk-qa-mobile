@@ -1,7 +1,7 @@
 # TC-MOB-002 — login kredensial salah tidak membuka beranda.
 appId: com.tixdesk.app
 env:
-  EMAIL: ${MAESTRO_EMAIL}
+  EMAIL: ${MAESTRO_USER_EMAIL}
   PASSWORD: "salah-sekali-123"
 ---
 - launchApp:

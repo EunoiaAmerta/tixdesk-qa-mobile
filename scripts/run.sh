@@ -16,6 +16,10 @@ if [[ -f .env ]]; then
   set +a
 fi
 
+# Nama kanonik. Nama lama (MAESTRO_EMAIL/PASSWORD) tetap diterima.
+export MAESTRO_USER_EMAIL="${MAESTRO_USER_EMAIL:-${MAESTRO_EMAIL:-}}"
+export MAESTRO_USER_PASSWORD="${MAESTRO_USER_PASSWORD:-${MAESTRO_PASSWORD:-}}"
+
 flow="${1:-flows/auth/login-success.yaml}"
 shift || true
 
@@ -23,12 +27,12 @@ shift || true
 # Flow lain wajib punya keduanya agar tidak gagal di tengah jalan.
 case "$flow" in
   *login-failure*)
-    export MAESTRO_EMAIL="${MAESTRO_EMAIL:-qa.flow@example.com}"
-    export MAESTRO_PASSWORD="${MAESTRO_PASSWORD:-dummy}"
+    export MAESTRO_USER_EMAIL="${MAESTRO_USER_EMAIL:-qa.flow@example.com}"
+    export MAESTRO_USER_PASSWORD="${MAESTRO_USER_PASSWORD:-dummy}"
     ;;
   *)
-    : "${MAESTRO_EMAIL:?MAESTRO_EMAIL belum diset (export atau isi .env)}"
-    : "${MAESTRO_PASSWORD:?MAESTRO_PASSWORD belum diset (export atau isi .env)}"
+    : "${MAESTRO_USER_EMAIL:?MAESTRO_USER_EMAIL belum diset (export atau isi .env)}"
+    : "${MAESTRO_USER_PASSWORD:?MAESTRO_USER_PASSWORD belum diset (export atau isi .env)}"
     ;;
 esac
 
