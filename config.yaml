@@ -1,0 +1,3 @@
+# Konfigurasi global Maestro untuk aplikasi TixDesk Mobile.
+# appId diambil dari android/app/build.gradle.kts: applicationId = "com.tixdesk.app"
+appId: com.tixdesk.app

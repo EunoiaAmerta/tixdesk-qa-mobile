@@ -1,0 +1,66 @@
+# TixDesk — Mobile QA (Maestro)
+
+Otomasi pengujian **TixDesk Mobile** (Flutter, `com.tixdesk.app`) memakai
+[Maestro](https://maestro.mobile.dev). Repositori terpisah dari suite Playwright
+(`tixdesk-qa-automation`) karena alat, target, dan ritme kerjanya berbeda.
+
+| Suite | Target | Alat |
+|---|---|---|
+| `tixdesk-qa-automation` | REST API + Web Admin | Playwright |
+| **repo ini** | APK Android | Maestro |
+| Manual | E2E lintas platform | sheet QA |
+
+## Status
+
+Fondasi selesai: CLI terpasang, struktur flow, subflow login bersama, dua flow
+login (sukses & gagal), matriks 24 kasus, dan CI. **Belum pernah dijalankan ke
+perangkat** — mesin pengembangan belum punya Android SDK/emulator.
+
+## Prasyarat
+
+- JDK 17+ (sudah: OpenJDK 21)
+- Maestro CLI 2.x — `curl -Ls "https://get.maestro.mobile.dev" | bash`
+- Emulator (AVD API 34) atau perangkat fisik dengan USB debugging
+- APK debug/staging TixDesk
+- Akun uji Agent & End User di backend **non-produksi**
+
+## Menjalankan
+
+```bash
+cp .env.example .env      # isi MAESTRO_EMAIL & MAESTRO_PASSWORD
+./scripts/run.sh                                  # login sukses
+./scripts/run.sh flows/auth/login-failure.yaml    # login gagal
+maestro studio                                    # inspeksi elemen di perangkat
+```
+
+Kredensial hanya dibaca dari environment/`.env` yang **gitignored**. Tidak ada
+akun yang ditulis di repositori.
+
+## Struktur
+
+```
+config.yaml            appId global (com.tixdesk.app)
+subflows/login.yaml    login bersama, dipanggil flow lain
+flows/auth/            login sukses & gagal (TC-MOB-001, 002)
+flows/tickets/         Fase 2
+flows/state/           Fase 3
+flows/chat/            Fase 2
+docs/MATRIX.md         24 kasus → flow / SKIP + bug ID
+docs/TROUBLESHOOTING.md
+```
+
+## Konvensi
+
+1. **Tanpa kredensial di repo.** Semua dari env.
+2. **Data uji ber-prefix** `MOB-QA-<timestamp>` agar bisa dibersihkan.
+3. **Bug terbuka ditandai `# SKIP` + bug ID**, bukan dihapus.
+4. **Satu flow = satu kasus TC**, nama file mencerminkan TC-nya di `docs/MATRIX.md`.
+5. Selector memakai teks yang benar-benar ada di aplikasi (`Email`, `Password`,
+   `SIGN IN`), bukan tebakan.
+
+## Batasan yang diketahui
+
+- Push notification FCM dan typing indicator SignalR tetap manual (butuh Play
+  Services nyata + dua perangkat).
+- Label layar beranda belum diverifikasi; flow login hanya memastikan `SIGN IN`
+  tidak lagi terlihat setelah login.

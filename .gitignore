@@ -1,0 +1,13 @@
+# Kredensial
+.env
+*.env
+
+# Keluaran Maestro
+.maestro/
+maestro-report/
+*.png
+*.mp4
+test-results/
+
+# OS
+.DS_Store

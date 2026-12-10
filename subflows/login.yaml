@@ -1,0 +1,15 @@
+# Subflow login bersama. Dipanggil dengan env EMAIL / PASSWORD.
+# Label mengikuti string asli di lib/features/auth/presentation/pages/auth_page.dart:
+#   "Email", "Password", "SIGN IN"
+appId: com.tixdesk.app
+---
+- assertVisible: "SIGN IN"
+- tapOn:
+    text: "Email"
+- inputText: ${EMAIL}
+- tapOn:
+    text: "Password"
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: "SIGN IN"
