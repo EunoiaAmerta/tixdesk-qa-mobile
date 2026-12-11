@@ -1,15 +1,14 @@
-# TC-MOB-004 — Menampilkan daftar tiket dari Dashboard.
-# Flow ini berjalan setelah session-user sudah login dan dashboard terlihat.
-# Dijalankan setelah create_ticket (atau manual create via UI).
+# TC-MOB-007 — daftar tiket End User dan pencarian.
+# Dijalankan setelah sesi End User aktif dan minimal ada satu tiket.
 appId: com.tixdesk.app
 ---
-# 1. Pastikan masih di Dashboard (lihat judul)
-- assertVisible: "Ticket Dashboard"
-# 2. Pastikan ada tombol View all atau list sudah muncul
-- assertVisible: "All My Tickets"
-# 3. Cek total item di header
-- assertVisible: "Showing"
-# 4. (Opsional) Filter status — bisa dilewati jika tidak ingin filter
-# 5. Verifikasi setidaknya satu item tampil
-- assertVisible: "Ticket"
-# Selesai — daftar tiket terlihat di layar.
+- runFlow: ../../subflows/session-user.yaml
+- tapOn: "View all"
+- extendedWaitUntil:
+    visible: "Search tickets.*"
+    timeout: 25000
+- scrollUntilVisible:
+    element: ${TICKET_QUERY}
+    direction: DOWN
+    timeout: 40000
+- assertVisible: ${TICKET_QUERY}

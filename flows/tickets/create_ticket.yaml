@@ -1,46 +1,52 @@
-# TC-MOB-003 — End User buat tiket baru, lalu muncul di daftar (user perspective).
-# Terdiri dari dua bagian: buat tiket → lalu cek daftar.
-# Hanya berjalan jika sesi End User sudah aktif (diurus oleh session-user.yaml).
-# TICKET_QUERY dibawa lewat env run.sh: -e TICKET_QUERY="MOB-QA-$(date +%s)"
-# Bisa juga langsung memakai ${TICKET_QUERY} di dalam flow.
+# TC-MOB-004 (versi tanpa lampiran) — End User membuat tiket, lalu tiket muncul di daftar.
+#
+# Selector mengikuti UI nyata (placeholder & label):
+#   FAB "+" di bottom bar, field "e.g. Cannot log in to ERP",
+#   "Select issue category", "Select ticket priority",
+#   "Describe the issue...", tombol "Create Ticket".
+# TICKET_QUERY dihasilkan scripts/run.sh (MOB-QA-<epoch>) supaya unik per run.
 appId: com.tixdesk.app
 ---
-# 1. Pastikan sesi End User aktif (login jika perlu, logout agent kalau perlu)
 - runFlow: ../../subflows/session-user.yaml
-# 2. Navigasi ke form buat tiket (dari Ticket Dashboard)
-# Selector 'Create Ticket' biasanya label FAB atau button di header Dashboard.
+
+# 1. Buka form tiket lewat FAB "+" di tengah bottom bar.
 - tapOn:
-    text: "Create Ticket"
-- extendedWaitUntil:
-    visible: "Ticket Information"
-    timeout: 15000
-# 3. Isi form
+    point: "50%,91%"
+- waitForAnimationToEnd
 - tapOn:
-    text: "Ticket title"
+    text: "Start New"
+    optional: true
+- waitForAnimationToEnd
+
+# 2. Isi judul.
+- tapOn: "e.g. Cannot log in to ERP"
 - inputText: ${TICKET_QUERY}
-- tapOn:
-    text: "Description"
-- inputText: "QA test ticket created at ${TICKET_QUERY}"
-- tapOn:
-    text: "Category"
-- tapOn:
-    text: "Hardware"
-- tapOn:
-    text: "Priority"
-- tapOn:
-    text: "Medium"
-- tapOn:
-    text: "Save Changes"
-# 4. Tunggu kembali ke Dashboard atau muncul toast success
+- hideKeyboard
+
+# 3. Kategori & prioritas.
+- tapOn: "Select issue category"
+- waitForAnimationToEnd
+- tapOn: "Software / ERP"
+- waitForAnimationToEnd
+- tapOn: "Select ticket priority"
+- waitForAnimationToEnd
+- tapOn: "Medium"
+- waitForAnimationToEnd
+
+# 4. Deskripsi.
+- tapOn: "Describe the issue.*"
+- inputText: ${TICKET_QUERY}
+- hideKeyboard
+
+# 5. Kirim.
+- tapOn: "Create Ticket"
 - extendedWaitUntil:
-    visible: "Ticket Dashboard"
-    timeout: 15000
-# 5. Verifikasi tiket muncul di daftar (masuk ke tab All My Tickets)
-# Setelah create, biasanya kembali ke Dashboard yang sudah punya list kartu.
-# Kita scrollUntilVisible judul tiket.
+    visible: "(Ticket Dashboard|Ticket created successfully.*)"
+    timeout: 45000
+
+# 6. Tiket baru harus terlihat di daftar.
 - scrollUntilVisible:
     element: ${TICKET_QUERY}
     direction: DOWN
-    timeout: 20000
+    timeout: 30000
 - assertVisible: ${TICKET_QUERY}
-# Selesai — tiket sudah terbuat dan terlihat di daftar.

@@ -23,6 +23,9 @@ export MAESTRO_USER_PASSWORD="${MAESTRO_USER_PASSWORD:-${MAESTRO_PASSWORD:-}}"
 flow="${1:-flows/auth/login-success.yaml}"
 shift || true
 
+# Judul tiket unik per run, dipakai flow create/list dan flow agent setelahnya.
+export TICKET_QUERY="${TICKET_QUERY:-MOB-QA-$(date +%s)}"
+
 # Flow negatif memakai kredensial palsu, jadi tidak perlu akun sungguhan.
 # Flow lain wajib punya keduanya agar tidak gagal di tengah jalan.
 case "$flow" in
@@ -44,4 +47,4 @@ case "$flow" in
     : "${MAESTRO_AGENT_PASSWORD:?MAESTRO_AGENT_PASSWORD belum diset (akun Agent di .env)}"
     ;;
 esac
-exec maestro test "$flow" "$@"
+exec maestro test "$flow" -e TICKET_QUERY="$TICKET_QUERY" "$@"
