@@ -17,6 +17,11 @@ appId: com.tixdesk.app
     visible: "Close Ticket"
     timeout: 25000
 - tapOn: "Close Ticket"
+# Dialog konfirmasi muncul lebih dulu ("Yes, Close"), baru lembar CSAT.
+- extendedWaitUntil:
+    visible: "Yes, Close"
+    timeout: 20000
+- tapOn: "Yes, Close"
 # Lembar CSAT muncul sebelum tiket benar-benar ditutup.
 - extendedWaitUntil:
     visible: "Bagaimana penilaian Anda terhadap penanganan tiket ini?"
