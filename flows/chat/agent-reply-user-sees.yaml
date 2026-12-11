@@ -1,0 +1,35 @@
+# TC-MOB-018 / TC-MOB-020 — Agent membalas, lalu End User melihat balasan itu.
+# Satu flow dua peran: agent kirim pesan, logout, login user, buka tiket yang sama.
+appId: com.tixdesk.app
+---
+- launchApp
+- runFlow: ../../subflows/session-agent.yaml
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000
+- tapOn: "Write a reply..."
+- waitForAnimationToEnd
+- inputText: "QA balasan ${TICKET_QUERY}"
+- waitForAnimationToEnd
+- tapOn: "Send message"
+- extendedWaitUntil:
+    visible: ".*QA balasan ${TICKET_QUERY}.*"
+    timeout: 25000
+
+# Pindah ke peran End User dan pastikan balasan terlihat.
+- runFlow: ../../subflows/session-user.yaml
+- launchApp
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 20000
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: ".*QA balasan ${TICKET_QUERY}.*"
+    timeout: 30000
