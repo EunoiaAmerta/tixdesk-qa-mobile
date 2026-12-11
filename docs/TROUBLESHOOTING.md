@@ -123,3 +123,38 @@ Perbaikan di flow (bukan di aplikasi): tarik-untuk-menyegarkan sebelum mencari.
 
 Swipe dimulai di tengah layar agar tidak dianggap gesture Home. Setelah perbaikan
 ini, `claim.yaml` lulus pada tiket seed yang baru dibuat.
+
+## Maestro Studio: "Device ... is unreachable during 'shell: pm list packages'"
+
+Gejala (studio desktop):
+
+```
+Device error: Device 192.168.0.105:35209 is unreachable during
+'shell: pm list packages --user 0 dev.mobile.maestro' (17ms since last byte);
+AdbConnectException: Connection failed
+```
+
+Penyebab yang terbukti:
+
+1. Server ADB di-restart (`adb kill-server`) saat studio masih memegang koneksi —
+   handle perangkat menjadi mati di tengah perintah.
+2. Dua perangkat terdaftar sekaligus (`5555` dan `35209`) sehingga studio memilih
+   yang salah atau koneksinya tidak konsisten.
+
+Perbaikan:
+
+```fish
+set -x PATH $HOME/Android/platform-tools $PATH
+adb disconnect 192.168.0.105:35209
+adb connect 192.168.0.105:5555
+adb devices            # harus tepat satu baris: ...:5555  device
+adb -s 192.168.0.105:5555 shell pm list packages --user 0 | wc -l
+```
+
+Setelah itu di studio: hapus perangkat lama, tambahkan `192.168.0.105:5555`.
+
+Catatan: port `35209` adalah port *wireless debugging* (pairing) dan bisa berubah
+saat toggle/reboot; `5555` dari `adb tcpip 5555` lebih stabil untuk sesi panjang.
+
+Perintah `pm list packages --user 0` sendiri normal di perangkat ini (Owner = user 0;
+Secure Folder = user 150 hanya muncul sebagai user tambahan).
