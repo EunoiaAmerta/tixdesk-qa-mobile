@@ -1,4 +1,9 @@
 appId: com.tixdesk.app
 ---
 - runFlow: ../../subflows/session-user.yaml
-- assertVisible: "___probe_element___"
+- pressKey: Back
+- pressKey: Back
+- tapOn:
+    point: "50%,91%"
+- waitForAnimationToEnd
+- assertVisible: "___probe_form___"
