@@ -13,8 +13,10 @@ appId: com.tixdesk.app
     visible: "Search tickets.*"
     timeout: 25000
 - tapOn: ".*${TICKET_QUERY}.*"
+# Banner "Ticket Resolved" tidak diekspos sebagai accessibilityText; tombol
+# "Reopen Ticket"/"Close Ticket" adalah penanda status Resolved yang andal.
 - extendedWaitUntil:
-    visible: "Ticket Resolved"
+    visible: "Reopen Ticket"
     timeout: 25000
 - tapOn: "Reopen Ticket"
 - extendedWaitUntil:
