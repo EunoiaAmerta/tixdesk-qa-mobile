@@ -1,0 +1,23 @@
+# TC-MOB-017 — Formulir chat terkunci saat tiket Resolved.
+# Prasyarat: tiket berstatus Resolved (flows/state/resolve.yaml).
+# Bukti hierarki: banner "Ticket Resolved&#10;The agent has marked this ticket as
+# resolved..." muncul dan TIDAK ada EditText maupun placeholder "Write a reply...".
+appId: com.tixdesk.app
+---
+- launchApp:
+    clearState: true
+- runFlow: ../../subflows/session-user.yaml
+- launchApp
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 20000
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000
+- assertVisible: ".*Ticket Resolved.*"
+- assertNotVisible: "Write a reply..."
+- assertVisible: "Reopen Ticket"
