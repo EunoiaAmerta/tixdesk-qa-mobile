@@ -1,8 +1,13 @@
-# TC-MOB-007 — daftar tiket End User dan pencarian.
-# Dijalankan setelah sesi End User aktif dan minimal ada satu tiket.
+# Daftar tiket End User — memakai data seed API (scripts/seed.py).
+# Judul tiket diambil dari .seed/latest.json oleh run.sh (TICKET_QUERY).
 appId: com.tixdesk.app
 ---
 - runFlow: ../../subflows/session-user.yaml
+# "View all" bisa berada di bawah lipatan layar, jadi dicari dulu.
+- scrollUntilVisible:
+    element: "View all"
+    direction: DOWN
+    timeout: 20000
 - tapOn: "View all"
 - extendedWaitUntil:
     visible: "Search tickets.*"
