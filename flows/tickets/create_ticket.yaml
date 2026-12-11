@@ -20,6 +20,11 @@ appId: com.tixdesk.app
 - tapOn: "Ticket title"
 - inputText: ${TICKET_QUERY}
 - hideKeyboard
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Description"
+    direction: DOWN
+    timeout: 15000
 - tapOn: "Description"
 - inputText: "Dibuat otomatis oleh Maestro: ${TICKET_QUERY}"
 - hideKeyboard
