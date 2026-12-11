@@ -6,9 +6,19 @@ appId: com.tixdesk.app
 - launchApp
 - runFlow: ../../subflows/session-agent.yaml
 - assertVisible: "(Agent Console|Lead Agent Console)"
+# Tarik-untuk-menyegarkan: tiket yang baru dibuat lewat API belum ada di daftar
+# yang sudah dimuat. Swipe dimulai di tengah layar agar tidak memicu gesture Home.
+- swipe:
+    start: "50%,35%"
+    end: "50%,75%"
+- waitForAnimationToEnd
 - tapOn:
     text: "View all"
     optional: true
+# Tunggu judul tiket muncul sebelum diketuk (daftar bisa masih memuat).
+- extendedWaitUntil:
+    visible: ".*${TICKET_QUERY}.*"
+    timeout: 25000
 - tapOn: ".*${TICKET_QUERY}.*"
 - extendedWaitUntil:
     visible: "Conversation.*Tab 1 of 2"
