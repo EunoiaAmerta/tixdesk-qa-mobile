@@ -1,50 +1,46 @@
-# TC-MOB-004 (versi tanpa lampiran) — End User membuat tiket, lalu tiket muncul di daftar.
+# TC-MOB-004 (tanpa lampiran) — End User membuat tiket, lalu tiket muncul di daftar.
 #
-# Selector mengikuti UI nyata (placeholder & label):
-#   FAB "+" di bottom bar, field "e.g. Cannot log in to ERP",
-#   "Select issue category", "Select ticket priority",
-#   "Describe the issue...", tombol "Create Ticket".
+# Selector diambil dari hierarki UI nyata APK debug (probe 11 Des 2026):
+#   FAB "+" di bottom bar, field "Ticket title" dan "Description",
+#   "Select issue category", "Select ticket priority", tombol "Create Ticket".
 # TICKET_QUERY dihasilkan scripts/run.sh (MOB-QA-<epoch>) supaya unik per run.
 appId: com.tixdesk.app
 ---
+- launchApp
 - runFlow: ../../subflows/session-user.yaml
 
-# 1. Buka form tiket lewat FAB "+" di tengah bottom bar.
+# 1. Buka form lewat FAB "+" di tengah bottom bar.
 - tapOn:
     point: "50%,91%"
-- waitForAnimationToEnd
-- tapOn:
-    text: "Start New"
-    optional: true
-- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Ticket Information"
+    timeout: 15000
 
-# 2. Isi judul.
-- tapOn: "e.g. Cannot log in to ERP"
+# 2. Judul & deskripsi.
+- tapOn: "Ticket title"
 - inputText: ${TICKET_QUERY}
 - hideKeyboard
+- tapOn: "Description"
+- inputText: "Dibuat otomatis oleh Maestro: ${TICKET_QUERY}"
+- hideKeyboard
 
-# 3. Kategori & prioritas.
+# 3. Kategori & prioritas (opsi picker bisa berbeda antar versi, jadi regex).
 - tapOn: "Select issue category"
 - waitForAnimationToEnd
-- tapOn: "Software / ERP"
+- tapOn: "(Hardware|Software.*|Network|General Support)"
 - waitForAnimationToEnd
 - tapOn: "Select ticket priority"
 - waitForAnimationToEnd
-- tapOn: "Medium"
+- tapOn: "(Medium|Low|High|Critical)"
 - waitForAnimationToEnd
 
-# 4. Deskripsi.
-- tapOn: "Describe the issue.*"
-- inputText: ${TICKET_QUERY}
-- hideKeyboard
-
-# 5. Kirim.
+# 4. Kirim.
 - tapOn: "Create Ticket"
 - extendedWaitUntil:
     visible: "(Ticket Dashboard|Ticket created successfully.*)"
     timeout: 45000
 
-# 6. Tiket baru harus terlihat di daftar.
+# 5. Tiket baru harus muncul di daftar.
 - scrollUntilVisible:
     element: ${TICKET_QUERY}
     direction: DOWN
