@@ -2,8 +2,9 @@
 
 Sumber: worksheet *Master Manual Testing & QA Plan*, tab `04. TC - Mobile App (Android)`.
 
-Fondasi: **2 flow login**, **perpindahan peran** (`switch-user-to-agent`), dan
-**flow daftar tiket** (`list.yaml`, lulus di perangkat). Data uji dibuat lewat
+Fondasi: **2 flow login**, **perpindahan peran** (`switch-user-to-agent`),
+**daftar tiket** (`list.yaml`), dan **klaim tiket agent** (`flows/state/claim.yaml`) —
+ketiganya lulus di perangkat fisik lewat ADB nirkabel. Data uji dibuat lewat
 `scripts/seed.py` (REST API), bukan UI. TC-MOB-002 **sudah lulus di perangkat fisik**
 (Redmi/`RRCX90826FH`, APK debug arm64, backend dev).
 TC-MOB-001 juga lulus. Perpindahan peran dalam satu perangkat

@@ -83,3 +83,22 @@ Empat masalah berlapis, semuanya sudah ditangani:
 Data uji tidak lagi dibuat lewat UI: `./scripts/run.sh seed --count 3` membuat tiket
 lewat REST API dan menyimpan judulnya di `.seed/latest.json` (gitignored), yang
 otomatis dipakai sebagai `TICKET_QUERY`.
+
+## Status per 11 Des 2026 (nirkabel, perangkat SM-S911B)
+
+Lulus di perangkat: `login-success`, `login-failure`, `switch-user-to-agent`,
+`flows/tickets/list.yaml` (TC-MOB-007), `flows/state/claim.yaml` (TC-MOB-010).
+
+Belum stabil: `flows/tickets/create_ticket.yaml` (TC-MOB-004).
+
+- Label form sudah benar (`Ticket Information`, `Ticket title`, `Description`,
+  `Select issue category`, `Select ticket priority`, `Create Ticket`).
+- Kotak isian kosong **tidak** diekspos Flutter sebagai node berlabel, sehingga
+  `tapOn: "Ticket title"` tidak memfokuskan field. Pendekatan koordinat
+  (`27%`/`66%`) sempat membuka form tetapi FAB `+` (`50%,91%`) tidak selalu
+  membuka form pada percobaan berikutnya.
+- Untuk menuntaskan: pakai `maestro studio` guna mendapatkan id/label stabil FAB
+  dan field, lalu ganti dua `tapOn: point:` itu.
+
+Menjalankan dengan dua koneksi nirkabel aktif: pilih eksplisit
+`TIXDESK_UDID=192.168.0.105:35209 ./scripts/run.sh <flow>`.
