@@ -16,4 +16,6 @@ appId: com.tixdesk.app
 - extendedWaitUntil:
     visible: "Search tickets.*"
     timeout: 25000
-- assertVisible: ${TICKET_QUERY}
+# Kartu tiket menggabungkan beberapa baris (TIX-id, pelapor, SLA, judul) dalam
+# satu accessibilityText, jadi pencocokan memakai regex, bukan string penuh.
+- assertVisible: ".*${TICKET_QUERY}.*"
