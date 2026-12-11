@@ -18,14 +18,19 @@ appId: com.tixdesk.app
 
 # 2. Judul & deskripsi.
 - tapOn: "Ticket title"
+- waitForAnimationToEnd
 - inputText: ${TICKET_QUERY}
+# Bukti teks benar-benar masuk field, bukan hanya perintah yang dieksekusi.
+- assertVisible: ${TICKET_QUERY}
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element: "Description"
     direction: DOWN
     timeout: 15000
 - tapOn: "Description"
-- inputText: "Dibuat otomatis oleh Maestro: ${TICKET_QUERY}"
+- waitForAnimationToEnd
+- inputText: ${TICKET_QUERY}
+- assertVisible: ${TICKET_QUERY}
 
 # 3. Kategori & prioritas (opsi picker bisa berbeda antar versi, jadi regex).
 - tapOn: "Select issue category"
@@ -34,7 +39,7 @@ appId: com.tixdesk.app
 - waitForAnimationToEnd
 - tapOn: "Select ticket priority"
 - waitForAnimationToEnd
-- tapOn: "(Medium|Low|High|Critical)"
+- tapOn: "Medium"
 - waitForAnimationToEnd
 
 # 4. Kirim.
