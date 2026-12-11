@@ -1,0 +1,27 @@
+# TC-MOB-014 — Agent menyelesaikan tiket In Progress menjadi Resolved.
+# Precondition: tiket seed sudah diklaim (flows/state/claim.yaml).
+appId: com.tixdesk.app
+---
+- launchApp
+- runFlow: ../../subflows/session-agent.yaml
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000
+- tapOn: "Details.*Tab 2 of 2"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Resolve Ticket.*"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Resolve Ticket.*"
+- extendedWaitUntil:
+    visible: "Yes, Resolve"
+    timeout: 20000
+- tapOn: "Yes, Resolve"
+- extendedWaitUntil:
+    visible: "STATUS: RESOLVED"
+    timeout: 30000

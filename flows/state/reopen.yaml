@@ -1,0 +1,29 @@
+# TC-MOB-015 — End User membuka kembali tiket Resolved menjadi In Progress.
+# Precondition: tiket sudah Resolved (flows/state/resolve.yaml).
+appId: com.tixdesk.app
+---
+- launchApp
+- runFlow: ../../subflows/session-user.yaml
+- launchApp
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 20000
+- tapOn: "View all"
+- extendedWaitUntil:
+    visible: "Search tickets.*"
+    timeout: 25000
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Ticket Resolved"
+    timeout: 25000
+- tapOn: "Reopen Ticket"
+- extendedWaitUntil:
+    visible: "Yes, Request"
+    timeout: 20000
+- tapOn: "Yes, Request"
+- extendedWaitUntil:
+    visible: "Write a reply..."
+    timeout: 30000
+- tapOn: "Details.*Tab 2 of 2"
+- waitForAnimationToEnd
+- assertVisible: "STATUS: IN PROGRESS"
