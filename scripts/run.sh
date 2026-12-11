@@ -60,6 +60,8 @@ if command -v adb >/dev/null 2>&1; then
   adb shell svc power stayon usb >/dev/null 2>&1 || true
   adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
   adb shell settings put system screen_off_timeout 1800000 >/dev/null 2>&1 || true
+  # Samsung/Android bisa membekukan aplikasi di latar; kecualikan dari optimasi baterai.
+  adb shell dumpsys deviceidle whitelist +com.tixdesk.app >/dev/null 2>&1 || true
 fi
 
 exec maestro test "$flow" -e TICKET_QUERY="$TICKET_QUERY" "$@"
