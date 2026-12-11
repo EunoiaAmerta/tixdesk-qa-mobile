@@ -67,7 +67,10 @@ fi
 # Jika ada perangkat ADB nirkabel (serial berisi ':'), pakai itu — kabel USB
 # terbukti sering terputus di tengah flow.
 UDID_ARGS=()
-if command -v adb >/dev/null 2>&1; then
+if [[ -n "${TIXDESK_UDID:-}" ]]; then
+  UDID_ARGS=(--udid "$TIXDESK_UDID")
+  echo "[run] memakai perangkat pilihan TIXDESK_UDID=$TIXDESK_UDID"
+elif command -v adb >/dev/null 2>&1; then
   net_device=$(adb devices | awk '$2 == "device" && $1 ~ /:/ {print $1; exit}')
   if [[ -n "${net_device:-}" ]]; then
     UDID_ARGS=(--udid "$net_device")

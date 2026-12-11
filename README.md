@@ -91,6 +91,59 @@ Build APK yang benar untuk emulator x86_64:
 flutter build apk --debug --target-platform android-x64
 ```
 
+
+## Debug nirkabel (tanpa kabel)
+
+Kabel USB terbukti memutus koneksi di tengah flow (`device ... not found`),
+sehingga suite ini dijalankan lewat ADB nirkabel.
+
+### Cara A — sekali colok kabel
+
+```bash
+adb tcpip 5555
+adb connect <ip-hp>:5555
+```
+
+Bertahan sampai HP reboot atau server adb dimatikan. Setelah reboot, ulangi
+(butuh kabel sekali lagi).
+
+### Cara B — Wireless debugging + pairing (disarankan)
+
+Tanpa kabel sama sekali, dan tahan reboot.
+
+1. HP dan laptop di Wi-Fi yang sama (hindari guest network / AP isolation).
+2. Developer options → **Wireless debugging** → aktifkan.
+3. Ketuk **Wireless debugging** → **Pair device with pairing code**. Catat
+   `IP:port-pairing` dan kode 6 digit.
+4. Di laptop:
+
+```bash
+./scripts/wifi-adb.sh pair 192.168.0.105:37123 123456      # port pairing + kode
+./scripts/wifi-adb.sh connect 192.168.0.105:35209          # port debug (beda)
+./scripts/wifi-adb.sh status
+```
+
+Port debug berubah setiap Wireless debugging dimatikan/dinyalakan; pairing tetap
+tersimpan, jadi cukup `connect` ulang. `./scripts/wifi-adb.sh auto` mencoba
+menemukan port lewat mDNS.
+
+### Memilih perangkat saat menjalankan flow
+
+`run.sh` otomatis memakai perangkat nirkabel (serial berisi `:`) bila ada.
+Kalau tersambung lebih dari satu (mis. `5555` dan `35209`), tentukan eksplisit:
+
+```bash
+TIXDESK_UDID=192.168.0.105:35209 ./scripts/run.sh flows/tickets/list.yaml
+```
+
+| Gejala | Sebab | Tindakan |
+|---|---|---|
+| `connection refused` | port debug berubah | lihat layar Wireless debugging, `connect` port baru |
+| pairing code invalid | kode kedaluwarsa | buka dialog pairing lagi, minta kode baru |
+| `adb devices` kosong | server adb macet | `adb kill-server && adb start-server` lalu `connect` |
+| `auto` gagal | mDNS diblokir router | pakai IP:port manual |
+| flow putus di tengah | layar terkunci / app dibekukan | `run.sh` sudah set stay-on, keyguard, whitelist baterai |
+
 ## Batasan yang diketahui
 
 - Push notification FCM dan typing indicator SignalR tetap manual (butuh Play
