@@ -2,7 +2,10 @@
 # Dijalankan setelah flows/chat/agent-reply-user-sees.yaml.
 appId: com.tixdesk.app
 ---
-- launchApp
+# clearState menghapus sesi tersimpan, jadi tidak perlu logout manual dari
+# Agent Console (subflow logout butuh tab Account yang tidak ada di detail tiket).
+- launchApp:
+    clearState: true
 - runFlow: ../../subflows/session-user.yaml
 - launchApp
 - extendedWaitUntil:
