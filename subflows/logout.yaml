@@ -4,9 +4,9 @@ appId: com.tixdesk.app
 ---
 - tapOn: "Account"
 - extendedWaitUntil:
-    visible: "Logout"
+    visible: "Log ?Out"
     timeout: 20000
-- tapOn: "Logout"
+- tapOn: "Log ?Out"
 - extendedWaitUntil:
     visible: "Yes, Log Out"
     timeout: 20000
