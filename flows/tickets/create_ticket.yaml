@@ -1,10 +1,11 @@
 # TC-MOB-004 (tanpa lampiran) — End User membuat tiket lewat UI.
 #
-# Catatan selector: Flutter tidak mengekspos kotak isian kosong sebagai node
-# berlabel, jadi field difokuskan lewat koordinat yang dihitung dari hierarki
-# nyata (label "Ticket title" di y≈586px, layar 1080x2400 → 27%; "Description"
-# di y≈1487px → 66%). Setelah mengetik, teksnya diverifikasi agar kegagalan
-# fokus terlihat di langkah yang tepat.
+# Selector diambil dari hierarki uiautomator pada perangkat SM-S911B (1080x2400):
+#   FAB "+"            center (540,2112)  -> 50%,88%
+#   Ticket title       EditText (53,657)-(1028,794)   -> 50%,30%
+#   Description        EditText (53,1558)-(1028,1946) -> 50%,73%
+#   Select issue category  label y907, Select ticket priority label y1156
+# Kotak isian kosong tidak punya teks sehingga ditargetkan lewat koordinat.
 appId: com.tixdesk.app
 ---
 - launchApp
@@ -14,34 +15,21 @@ appId: com.tixdesk.app
     visible: "Ticket Dashboard"
     timeout: 20000
 
-# 1. Buka form lewat FAB "+" (ikon tanpa teks).
+# 1. Buka form.
 - tapOn:
-    point: "43%,87%"
-- runFlow:
-    when:
-      notVisible: "Ticket Information"
-    commands:
-      - tapOn:
-          point: "43%,87%"
+    point: "50%,88%"
 - extendedWaitUntil:
     visible: "Ticket Information"
     timeout: 15000
 
 # 2. Judul.
 - tapOn:
-    point: "50%,27%"
-- waitForAnimationToEnd
+    point: "50%,30%"
 - inputText: ${TICKET_QUERY}
 - assertVisible: ${TICKET_QUERY}
+- hideKeyboard
 
-# 3. Deskripsi.
-- tapOn:
-    point: "50%,66%"
-- waitForAnimationToEnd
-- inputText: ${TICKET_QUERY}
-- assertVisible: ${TICKET_QUERY}
-
-# 4. Kategori & prioritas.
+# 3. Kategori & prioritas.
 - tapOn: "Select issue category"
 - waitForAnimationToEnd
 - tapOn: "Hardware"
@@ -51,9 +39,19 @@ appId: com.tixdesk.app
 - tapOn: "Medium"
 - waitForAnimationToEnd
 
+# 4. Deskripsi.
+- tapOn:
+    point: "50%,73%"
+- inputText: "QA mobile ${TICKET_QUERY}"
+- hideKeyboard
+
 # 5. Kirim & verifikasi.
 - tapOn: "Create Ticket"
 - extendedWaitUntil:
-    visible: "(Ticket Dashboard|Ticket created successfully.*)"
+    visible: "Ticket Dashboard"
     timeout: 45000
-- assertVisible: ${TICKET_QUERY}
+- tapOn: "View all"
+- extendedWaitUntil:
+    visible: "Search tickets.*"
+    timeout: 25000
+- assertVisible: ".*${TICKET_QUERY}.*"
