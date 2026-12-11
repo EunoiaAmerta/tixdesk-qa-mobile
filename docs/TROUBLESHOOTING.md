@@ -64,3 +64,22 @@ adb shell df -h /data       # sisakan >2 GB
 adb shell svc power stayon usb
 adb shell wm dismiss-keyguard
 ```
+
+## Pelajaran dari flow daftar tiket (11 Des 2026)
+
+Empat masalah berlapis, semuanya sudah ditangani:
+
+1. **Aplikasi ditutup OS setelah login** → tambahkan `- launchApp` sesudah
+   `session-user.yaml`; sesi tetap tersimpan sehingga langsung kembali ke dashboard.
+2. **`scrollUntilVisible` memicu gesture Home** pada navigasi gestur (swipe dari tepi
+   bawah), aplikasi hilang ke app drawer. Hindari scroll bila data masih di layar;
+   untuk daftar panjang pakai `swipe` dengan titik awal/akhir di tengah layar.
+3. **Kartu tiket satu accessibilityText multi-baris**
+   (`TIX-…\nPelapor\nResponse SLA: …\nJudul\nPrioritas`) → matcher Maestro bersifat
+   full-string, jadi judul harus dicocokkan dengan `".*${TICKET_QUERY}.*"`.
+4. **Layar terkunci / aplikasi dibekukan** → `run.sh` menyetel stay-on USB,
+   dismiss keyguard, screen timeout 30 menit, dan whitelist deviceidle.
+
+Data uji tidak lagi dibuat lewat UI: `./scripts/run.sh seed --count 3` membuat tiket
+lewat REST API dan menyimpan judulnya di `.seed/latest.json` (gitignored), yang
+otomatis dipakai sebagai `TICKET_QUERY`.
