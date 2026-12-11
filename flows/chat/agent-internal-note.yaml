@@ -1,0 +1,23 @@
+# TC-MOB-019 — Agent menulis catatan internal (tidak terlihat oleh End User).
+# Dari uiautomator: sakelar "Catatan Internal" di y2043 (di atas bilah input).
+appId: com.tixdesk.app
+---
+- launchApp
+- runFlow: ../../subflows/session-agent.yaml
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000
+- tapOn: "Catatan Internal"
+- waitForAnimationToEnd
+- tapOn: "Write a reply..."
+- waitForAnimationToEnd
+- inputText: "QA internal ${TICKET_QUERY}"
+- waitForAnimationToEnd
+- tapOn: "Send message"
+- extendedWaitUntil:
+    visible: ".*QA internal ${TICKET_QUERY}.*"
+    timeout: 25000
