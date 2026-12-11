@@ -1,0 +1,37 @@
+# TC-MOB-016 — End User menutup tiket Resolved + mengisi CSAT.
+# Precondition: tiket berstatus Resolved (flows/state/resolve.yaml).
+appId: com.tixdesk.app
+---
+- launchApp
+- runFlow: ../../subflows/session-user.yaml
+- launchApp
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 20000
+- tapOn: "View all"
+- extendedWaitUntil:
+    visible: "Search tickets.*"
+    timeout: 25000
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Close Ticket"
+    timeout: 25000
+- tapOn: "Close Ticket"
+# Lembar CSAT muncul sebelum tiket benar-benar ditutup.
+- extendedWaitUntil:
+    visible: "Bagaimana penilaian Anda terhadap penanganan tiket ini?"
+    timeout: 25000
+- tapOn:
+    point: "66%,40%"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Kirim Penilaian & Selesaikan"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Kirim Penilaian & Selesaikan"
+- extendedWaitUntil:
+    visible: ".*(permanently closed|ditutup).*"
+    timeout: 30000
+- tapOn: "Details.*Tab 2 of 2"
+- waitForAnimationToEnd
+- assertVisible: "STATUS: CLOSED"
