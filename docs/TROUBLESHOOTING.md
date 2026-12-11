@@ -158,3 +158,25 @@ saat toggle/reboot; `5555` dari `adb tcpip 5555` lebih stabil untuk sesi panjang
 
 Perintah `pm list packages --user 0` sendiri normal di perangkat ini (Owner = user 0;
 Secure Folder = user 150 hanya muncul sebagai user tambahan).
+
+## Elemen tanpa teks: pakai bounds, bukan tebakan persen
+
+Kasus FAB `+` dan kotak isian kosong di form tiket. Cara yang terbukti:
+
+```fish
+adb -s 192.168.0.105:5555 shell uiautomator dump /sdcard/ui.xml
+adb -s 192.168.0.105:5555 pull /sdcard/ui.xml
+```
+
+Baca node `class="android.widget.EditText"` (kotak isian) dan `clickable="true"`
+(tombol), lalu hitung pusatnya relatif terhadap 1080x2400.
+
+Hasil nyata di SM-S911B:
+
+- FAB `+` center (540,2112) -> `50%,88%` (50%,91% terlalu rendah, kena batas bawah)
+- Ticket title EditText center (540,725) -> `50%,30%`
+- Description EditText center (540,1752) -> `50%,73%`
+
+Maestro Studio berguna untuk menjelajah, tetapi untuk kasus ini uiautomator dump
+lebih cepat dan tidak butuh GUI. Perintah `maestro studio` pada CLI 2.13.0 sudah
+tidak tersedia; versi desktop memakai AppImage.
