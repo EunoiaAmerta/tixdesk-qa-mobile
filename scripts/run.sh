@@ -23,7 +23,10 @@ export MAESTRO_USER_PASSWORD="${MAESTRO_USER_PASSWORD:-${MAESTRO_PASSWORD:-}}"
 flow="${1:-flows/auth/login-success.yaml}"
 shift || true
 
-# Judul tiket unik per run, dipakai flow create/list dan flow agent setelahnya.
+# Judul tiket: pakai seed terakhir bila ada, kalau tidak buat judul baru.
+if [[ -z "${TICKET_QUERY:-}" && -f .seed/latest.json ]]; then
+  TICKET_QUERY=$(python3 -c "import json;print(json.load(open('.seed/latest.json'))['titles'][0])" 2>/dev/null || true)
+fi
 export TICKET_QUERY="${TICKET_QUERY:-MOB-QA-$(date +%s)}"
 
 # Flow negatif memakai kredensial palsu, jadi tidak perlu akun sungguhan.
