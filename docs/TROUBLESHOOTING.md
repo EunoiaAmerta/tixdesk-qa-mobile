@@ -180,3 +180,18 @@ Hasil nyata di SM-S911B:
 Maestro Studio berguna untuk menjelajah, tetapi untuk kasus ini uiautomator dump
 lebih cepat dan tidak butuh GUI. Perintah `maestro studio` pada CLI 2.13.0 sudah
 tidak tersedia; versi desktop memakai AppImage.
+
+## Temuan: chat tiket Closed tidak terkunci (kandidat bug)
+
+Diuji pada aplikasi 3.2.0, tiket `MOB-SEED-1797008502-1` (status Closed):
+
+- **tidak ada** banner penutupan,
+- **masih ada** `EditText` (kotak isian) dan tombol `Add attachment`.
+
+Sebagai pembanding, tiket Resolved berperilaku benar: banner
+`Ticket Resolved — The agent has marked this ticket as resolved...` tampil,
+kotak isian hilang, dan hanya tersisa `Reopen Ticket` / `Close Ticket`.
+
+Perbedaan ini bertentangan dengan ekspektasi TC-MOB-018 (penguncian permanen
+ruang obrolan saat Closed), jadi dicatat sebagai kandidat bug produk — bukan
+kegagalan flow. Bukti hierarki: `/tmp/u6.xml` (dump pada sesi uji).

@@ -33,8 +33,8 @@ bukan dihapus.
 | TC-MOB-014 | State Machine | Staf agen menyelesaikan penanganan tiket In Progress (Resolve) | Pass | `flows/state/resolve.yaml` — **lulus di perangkat** |
 | TC-MOB-015 | State Machine | Klien mengajukan banding (Reopen) pada tiket yang telah diselesaikan agen | Pass | `flows/state/reopen.yaml` — **lulus di perangkat** |
 | TC-MOB-016 | State Machine | Klien menyetujui hasil perbaikan dan menutup tiket secara permanen (Close) | Pass | `flows/state/close.yaml` — **lulus di perangkat (3.2.0)** |
-| TC-MOB-017 | Chat | Penguncian formulir chat saat membuka tiket Resolved (Banner Terkunci) | Pass | belum dibuat |
-| TC-MOB-018 | Chat | Penguncian permanen ruang obrolan pada tiket berstatus Closed | Pass | belum dibuat |
+| TC-MOB-017 | Chat | Penguncian formulir chat saat membuka tiket Resolved (Banner Terkunci) | Pass | `flows/chat/locked-resolved.yaml` — **lulus di perangkat** |
+| TC-MOB-018 | Chat | Penguncian permanen ruang obrolan pada tiket berstatus Closed | Fail | `/tmp/u6.xml`: tiket Closed masih punya EditText + `Add attachment`, tanpa banner terkunci |
 | TC-MOB-019 | Chat | Pengiriman Catatan Internal oleh Agen dengan visualisasi badge khusus | Blocked | `# SKIP` — BUG-009 |
 | TC-MOB-020 | Chat | Isolasi Catatan Internal agar tidak bocor ke antarmuka klien pelapor | Blocked | `# SKIP` — BUG-010 |
 | TC-MOB-021 | Chat | Tampilan indikator pengetikan real-time (Typing Indicator) SignalR | Pass | belum dibuat |
