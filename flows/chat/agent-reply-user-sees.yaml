@@ -3,8 +3,7 @@
 # dicampur dalam satu flow karena logout butuh tab Account di Agent Console).
 appId: com.tixdesk.app
 ---
-- launchApp
-- runFlow: ../../subflows/session-agent.yaml
+- runFlow: ../../subflows/fresh-agent.yaml
 - tapOn:
     text: "View all"
     optional: true

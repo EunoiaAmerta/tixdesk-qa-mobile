@@ -4,14 +4,8 @@
 # resolved..." muncul dan TIDAK ada EditText maupun placeholder "Write a reply...".
 appId: com.tixdesk.app
 ---
-- launchApp:
-    clearState: true
-# Tunggu layar sambutan benar-benar tampil: setelah clearState aplikasi masih
-# memuat, dan subflow login hanya berjalan jika "SIGN IN" sudah terlihat.
-- extendedWaitUntil:
-    visible: "SIGN IN"
-    timeout: 30000
-- runFlow: ../../subflows/session-user.yaml
+# fresh-user menghapus sesi lalu login ulang (menunggu SIGN IN di dalam subflow).
+- runFlow: ../../subflows/fresh-user.yaml
 - launchApp
 - extendedWaitUntil:
     visible: "Ticket Dashboard"

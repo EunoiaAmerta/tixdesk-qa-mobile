@@ -1,0 +1,10 @@
+# Mulai bersih sebagai End User: hapus sesi tersimpan lalu login ulang.
+# Dipakai flow yang butuh peran pasti (tidak bergantung pada sesi run sebelumnya).
+appId: com.tixdesk.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "SIGN IN"
+    timeout: 30000
+- runFlow: session-user.yaml

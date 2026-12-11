@@ -3,8 +3,7 @@
 # dipegang akun agent. Selector mengikuti hierarki nyata aplikasi.
 appId: com.tixdesk.app
 ---
-- launchApp
-- runFlow: ../../subflows/session-agent.yaml
+- runFlow: ../../subflows/fresh-agent.yaml
 - assertVisible: "(Agent Console|Lead Agent Console)"
 # Tarik-untuk-menyegarkan: tiket yang baru dibuat lewat API belum ada di daftar
 # yang sudah dimuat. Swipe dimulai di tengah layar agar tidak memicu gesture Home.

@@ -2,8 +2,7 @@
 # Dari uiautomator: sakelar "Catatan Internal" di y2043 (di atas bilah input).
 appId: com.tixdesk.app
 ---
-- launchApp
-- runFlow: ../../subflows/session-agent.yaml
+- runFlow: ../../subflows/fresh-agent.yaml
 - tapOn:
     text: "View all"
     optional: true
