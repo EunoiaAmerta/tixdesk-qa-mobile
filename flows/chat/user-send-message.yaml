@@ -1,0 +1,26 @@
+# TC-MOB-017 — End User mengirim pesan pada tiket.
+# Selector dari uiautomator (SM-S911B): placeholder "Write a reply..." memfokuskan
+# kotak isian; setelah ada teks, tombol "Send message" muncul di kanan.
+appId: com.tixdesk.app
+---
+- launchApp
+- runFlow: ../../subflows/session-user.yaml
+- launchApp
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 20000
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000
+- tapOn: "Write a reply..."
+- waitForAnimationToEnd
+- inputText: "QA chat ${TICKET_QUERY}"
+- waitForAnimationToEnd
+- tapOn: "Send message"
+- extendedWaitUntil:
+    visible: ".*QA chat ${TICKET_QUERY}.*"
+    timeout: 25000
