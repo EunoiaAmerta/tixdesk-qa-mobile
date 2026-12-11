@@ -1,5 +1,6 @@
-# TC-MOB-018 / TC-MOB-020 — Agent membalas, lalu End User melihat balasan itu.
-# Satu flow dua peran: agent kirim pesan, logout, login user, buka tiket yang sama.
+# TC-MOB-018 — Agent membalas tiket. Verifikasi sisi End User ada di
+# flows/chat/user-sees-agent-reply.yaml (dijalankan terpisah, peran berbeda tidak
+# dicampur dalam satu flow karena logout butuh tab Account di Agent Console).
 appId: com.tixdesk.app
 ---
 - launchApp
@@ -20,21 +21,3 @@ appId: com.tixdesk.app
     visible: ".*QA balasan ${TICKET_QUERY}.*"
     timeout: 25000
 
-# Pindah ke peran End User dan pastikan balasan terlihat.
-# Kembali ke Agent Console dulu: subflow logout memerlukan tab Account.
-- tapOn: "Back"
-- extendedWaitUntil:
-    visible: "(Agent Console|Lead Agent Console)"
-    timeout: 20000
-- runFlow: ../../subflows/session-user.yaml
-- launchApp
-- extendedWaitUntil:
-    visible: "Ticket Dashboard"
-    timeout: 20000
-- tapOn:
-    text: "View all"
-    optional: true
-- tapOn: ".*${TICKET_QUERY}.*"
-- extendedWaitUntil:
-    visible: ".*QA balasan ${TICKET_QUERY}.*"
-    timeout: 30000

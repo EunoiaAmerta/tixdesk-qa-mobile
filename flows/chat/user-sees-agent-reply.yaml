@@ -1,0 +1,17 @@
+# TC-MOB-020 — End User melihat balasan agent pada tiket yang sama.
+# Dijalankan setelah flows/chat/agent-reply-user-sees.yaml.
+appId: com.tixdesk.app
+---
+- launchApp
+- runFlow: ../../subflows/session-user.yaml
+- launchApp
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 20000
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: ".*QA balasan ${TICKET_QUERY}.*"
+    timeout: 30000
