@@ -12,6 +12,13 @@ appId: com.tixdesk.app
 # 1. Buka form lewat FAB "+" di tengah bottom bar.
 - tapOn:
     point: "50%,91%"
+# FAB kadang tidak terbuka pada ketukan pertama (animasi/snackbar). Coba sekali lagi.
+- runFlow:
+    when:
+      notVisible: "Ticket Information"
+    commands:
+      - tapOn:
+          point: "50%,91%"
 - extendedWaitUntil:
     visible: "Ticket Information"
     timeout: 15000
