@@ -16,13 +16,13 @@ appId: com.tixdesk.app
 
 # 1. Buka form lewat FAB "+" (ikon tanpa teks).
 - tapOn:
-    point: "50%,91%"
+    point: "43%,87%"
 - runFlow:
     when:
       notVisible: "Ticket Information"
     commands:
       - tapOn:
-          point: "50%,91%"
+          point: "43%,87%"
 - extendedWaitUntil:
     visible: "Ticket Information"
     timeout: 15000
