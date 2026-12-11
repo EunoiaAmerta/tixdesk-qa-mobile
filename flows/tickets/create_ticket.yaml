@@ -19,7 +19,6 @@ appId: com.tixdesk.app
 # 2. Judul & deskripsi.
 - tapOn: "Ticket title"
 - inputText: ${TICKET_QUERY}
-- hideKeyboard
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element: "Description"
@@ -27,7 +26,6 @@ appId: com.tixdesk.app
     timeout: 15000
 - tapOn: "Description"
 - inputText: "Dibuat otomatis oleh Maestro: ${TICKET_QUERY}"
-- hideKeyboard
 
 # 3. Kategori & prioritas (opsi picker bisa berbeda antar versi, jadi regex).
 - tapOn: "Select issue category"
