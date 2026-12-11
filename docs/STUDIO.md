@@ -19,17 +19,28 @@ adb disconnect 192.168.0.105:5555
 
 ## Menjalankan
 
-```fish
-cd ~/Documents/Kuliah_Semester_4/pdbl/development_TixDesk/tixdesk-qa-mobile
-maestro studio
+**CLI 2.13.0 tidak lagi menyertakan studio.** `maestro studio` hanya mencetak
+pesan untuk mengunduh aplikasi desktop:
+
+```
+Maestro Studio is no longer bundled with the CLI.
+https://studio.maestro.dev/MaestroStudio.AppImage
 ```
 
-Perintah ini menyalakan server studio dan membuka browser ke
-`http://localhost:9999`. Kalau browser tidak terbuka sendiri, buka manual.
+Aplikasi desktop sudah dipasang di kratos:
 
-Catatan: `maestro studio` versi 2.13.0 **tidak punya** flag `--device`; ia memakai
-perangkat ADB yang sedang aktif. Karena itu langkah "satu perangkat" di atas
-penting.
+```fish
+~/Applications/MaestroStudio.AppImage
+```
+
+Bisa juga diluncurkan dari menu aplikasi sebagai **Maestro Studio**
+(entri desktop: `~/.local/share/applications/maestro-studio.desktop`).
+
+Jalankan dari sesi grafis (bukan lewat SSH) karena aplikasinya butuh display.
+Kalau gagal dengan pesan sandbox, tambahkan `--no-sandbox`.
+
+Studio desktop memakai ADB dari `PATH`; pastikan `~/Android/platform-tools`
+sudah ada di `PATH` dan hanya satu perangkat yang aktif.
 
 ## Membaca layar
 
