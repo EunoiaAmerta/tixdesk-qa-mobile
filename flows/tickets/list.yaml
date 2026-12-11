@@ -7,6 +7,11 @@
 appId: com.tixdesk.app
 ---
 - runFlow: ../../subflows/session-user.yaml
+# OS kadang menutup aplikasi setelah login; buka lagi (sesi tetap tersimpan).
+- launchApp
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 20000
 - tapOn: "View all"
 - extendedWaitUntil:
     visible: "Search tickets.*"
