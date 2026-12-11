@@ -24,10 +24,18 @@ appId: com.tixdesk.app
 # Tiga aspek wajib diberi bintang. Bintang ke-5 tiap baris punya node clickable
 # sendiri: x 888-972 (tengah 930 = 86%), y 1364-1432 / 1479-1547 / 1595-1663
 # pada layar 1080x2400.
+# Bintang dinilai dari bounds node clickable pada lembar CSAT (1080x2400):
+# baris keseluruhan y1064-1180 (bintang ke-5 x753-894) lalu tiga baris aspek
+# y1364-1432 / 1479-1547 / 1595-1663 (bintang ke-5 x888-972).
+- tapOn:
+    point: "76%,47%"
+- waitForAnimationToEnd
 - tapOn:
     point: "86%,58%"
+- waitForAnimationToEnd
 - tapOn:
     point: "86%,63%"
+- waitForAnimationToEnd
 - tapOn:
     point: "86%,68%"
 - waitForAnimationToEnd
