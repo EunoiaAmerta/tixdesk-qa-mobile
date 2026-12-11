@@ -23,6 +23,11 @@ export MAESTRO_USER_PASSWORD="${MAESTRO_USER_PASSWORD:-${MAESTRO_PASSWORD:-}}"
 flow="${1:-flows/auth/login-success.yaml}"
 shift || true
 
+# Pintasan: `./scripts/run.sh seed --count 3` menjalankan seeder API, bukan Maestro.
+if [[ "$flow" == "seed" ]]; then
+  exec python3 scripts/seed.py "$@"
+fi
+
 # Judul tiket: pakai seed terakhir bila ada, kalau tidak buat judul baru.
 if [[ -z "${TICKET_QUERY:-}" && -f .seed/latest.json ]]; then
   TICKET_QUERY=$(python3 -c "import json;print(json.load(open('.seed/latest.json'))['titles'][0])" 2>/dev/null || true)
