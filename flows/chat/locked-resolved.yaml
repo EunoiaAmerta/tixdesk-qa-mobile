@@ -6,6 +6,11 @@ appId: com.tixdesk.app
 ---
 - launchApp:
     clearState: true
+# Tunggu layar sambutan benar-benar tampil: setelah clearState aplikasi masih
+# memuat, dan subflow login hanya berjalan jika "SIGN IN" sudah terlihat.
+- extendedWaitUntil:
+    visible: "SIGN IN"
+    timeout: 30000
 - runFlow: ../../subflows/session-user.yaml
 - launchApp
 - extendedWaitUntil:
