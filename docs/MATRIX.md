@@ -3,8 +3,8 @@
 Sumber: worksheet *Master Manual Testing & QA Plan*, tab `04. TC - Mobile App (Android)`.
 
 Fondasi: **2 flow login**, **perpindahan peran** (`switch-user-to-agent`),
-**daftar tiket** (`list.yaml`), dan **klaim tiket agent** (`flows/state/claim.yaml`) —
-ketiganya lulus di perangkat fisik lewat ADB nirkabel. Data uji dibuat lewat
+**daftar tiket** (`list.yaml`), serta rangkaian state machine agent
+(`claim` → `resolve` → `reopen`) — semuanya lulus di perangkat fisik lewat ADB nirkabel. Data uji dibuat lewat
 `scripts/seed.py` (REST API), bukan UI. TC-MOB-002 **sudah lulus di perangkat fisik**
 (Redmi/`RRCX90826FH`, APK debug arm64, backend dev).
 TC-MOB-001 juga lulus. Perpindahan peran dalam satu perangkat
@@ -23,15 +23,15 @@ bukan dihapus.
 | TC-MOB-004 | Ticket Creation | Pembuatan tiket baru disertai lampiran dokumen PDF dan foto galeri | Fail | `# SKIP` — BUG-008 |
 | TC-MOB-005 | Ticket Creation | Validasi berkas lampiran melebihi batas ukuran maksimal 10MB | Pass | belum dibuat |
 | TC-MOB-006 | Ticket Creation | Pembuatan tiket saat jaringan internet terputus (Airplane Mode) | Pass | belum dibuat |
-| TC-MOB-007 | Ticket List | Paginasi gulir tak terbatas (Infinite Scroll / Load More) pada daftar tiket | Pass | belum dibuat |
+| TC-MOB-007 | Ticket List | Paginasi gulir tak terbatas (Infinite Scroll / Load More) pada daftar tiket | Pass | `flows/tickets/list.yaml` — **lulus di perangkat** |
 | TC-MOB-008 | Ticket List | Pembaruan data antrean tiket dengan gesture tarik ke bawah (Pull-to-Refresh) | Pass | belum dibuat |
 | TC-MOB-009 | Ticket List | Isolasi antrean tiket divisi kerja pada antarmuka staf agen | Pass | belum dibuat |
-| TC-MOB-010 | State Machine | Staf agen mengklaim tiket Open divisinya menjadi In Progress | Pass | belum dibuat |
+| TC-MOB-010 | State Machine | Staf agen mengklaim tiket Open divisinya menjadi In Progress | Pass | `flows/state/claim.yaml` — **lulus di perangkat** |
 | TC-MOB-011 | State Machine | Staf agen menunda tiket (Pending) setelah mengirim pesan klarifikasi publik | Pass | belum dibuat |
 | TC-MOB-012 | State Machine | Penolakan aksi pending jika pesan obrolan publik terakhir dikirim oleh klien | Pass | belum dibuat |
 | TC-MOB-013 | State Machine | Staf agen melanjutkan kembali penanganan tiket yang tertunda (Resume) | Pass | belum dibuat |
-| TC-MOB-014 | State Machine | Staf agen menyelesaikan penanganan tiket In Progress (Resolve) | Pass | belum dibuat |
-| TC-MOB-015 | State Machine | Klien mengajukan banding (Reopen) pada tiket yang telah diselesaikan agen | Pass | belum dibuat |
+| TC-MOB-014 | State Machine | Staf agen menyelesaikan penanganan tiket In Progress (Resolve) | Pass | `flows/state/resolve.yaml` — **lulus di perangkat** |
+| TC-MOB-015 | State Machine | Klien mengajukan banding (Reopen) pada tiket yang telah diselesaikan agen | Pass | `flows/state/reopen.yaml` — **lulus di perangkat** |
 | TC-MOB-016 | State Machine | Klien menyetujui hasil perbaikan dan menutup tiket secara permanen (Close) | Pass | belum dibuat |
 | TC-MOB-017 | Chat | Penguncian formulir chat saat membuka tiket Resolved (Banner Terkunci) | Pass | belum dibuat |
 | TC-MOB-018 | Chat | Penguncian permanen ruang obrolan pada tiket berstatus Closed | Pass | belum dibuat |
