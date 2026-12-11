@@ -33,11 +33,25 @@ bukan dihapus.
 | TC-MOB-014 | State Machine | Staf agen menyelesaikan penanganan tiket In Progress (Resolve) | Pass | `flows/state/resolve.yaml` — **lulus di perangkat** |
 | TC-MOB-015 | State Machine | Klien mengajukan banding (Reopen) pada tiket yang telah diselesaikan agen | Pass | `flows/state/reopen.yaml` — **lulus di perangkat** |
 | TC-MOB-016 | State Machine | Klien menyetujui hasil perbaikan dan menutup tiket secara permanen (Close) | Pass | `flows/state/close.yaml` — **lulus di perangkat (3.2.0)** |
-| TC-MOB-017 | Chat | Penguncian formulir chat saat membuka tiket Resolved (Banner Terkunci) | Pass | `flows/chat/user-send-message.yaml` — **lulus di perangkat** |
-| TC-MOB-018 | Chat | Penguncian permanen ruang obrolan pada tiket berstatus Closed | Pass | `flows/chat/agent-reply-user-sees.yaml` — **lulus di perangkat** |
+| TC-MOB-017 | Chat | Penguncian formulir chat saat membuka tiket Resolved (Banner Terkunci) | Pass | belum dibuat |
+| TC-MOB-018 | Chat | Penguncian permanen ruang obrolan pada tiket berstatus Closed | Pass | belum dibuat |
 | TC-MOB-019 | Chat | Pengiriman Catatan Internal oleh Agen dengan visualisasi badge khusus | Blocked | `# SKIP` — BUG-009 |
 | TC-MOB-020 | Chat | Isolasi Catatan Internal agar tidak bocor ke antarmuka klien pelapor | Blocked | `# SKIP` — BUG-010 |
 | TC-MOB-021 | Chat | Tampilan indikator pengetikan real-time (Typing Indicator) SignalR | Pass | belum dibuat |
 | TC-MOB-022 | Chat | Pratinjau berkas lampiran PDF langsung di dalam aplikasi Android | Pass | `# SKIP` — BUG-012 |
 | TC-MOB-023 | Division Routing | Pemindahan tiket ke divisi lain melalui Reassign Bottom Sheet | Pass | belum dibuat |
 | TC-MOB-024 | Division Routing | Validasi kewajiban pengisian alasan mutasi pada form pemindahan divisi | Pass | belum dibuat |
+
+
+## Flow chat yang sudah berjalan di perangkat
+
+Flow berikut **tidak** memetakan satu-satu ke TC-MOB-017..020 (baris itu menguji
+penguncian chat dan isolasi catatan internal, masih tertahan BUG-009/BUG-010).
+Yang terbukti berjalan:
+
+| Flow | Perilaku yang diverifikasi |
+|---|---|
+| `flows/chat/user-send-message.yaml` | End User mengetik lewat placeholder `Write a reply...`, kirim via `Send message`, pesan muncul di percakapan |
+| `flows/chat/agent-internal-note.yaml` | Agent menyalakan sakelar `Catatan Internal`, mengirim catatan, catatan tampil |
+| `flows/chat/agent-reply-user-sees.yaml` | Agent membalas pesan biasa pada tiket |
+| `flows/chat/user-sees-agent-reply.yaml` | End User melihat balasan agent yang sama (mulai dari `clearState`) |
