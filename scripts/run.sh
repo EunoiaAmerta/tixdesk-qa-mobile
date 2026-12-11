@@ -64,4 +64,15 @@ if command -v adb >/dev/null 2>&1; then
   adb shell dumpsys deviceidle whitelist +com.tixdesk.app >/dev/null 2>&1 || true
 fi
 
-exec maestro test "$flow" -e TICKET_QUERY="$TICKET_QUERY" "$@"
+# Jika ada perangkat ADB nirkabel (serial berisi ':'), pakai itu — kabel USB
+# terbukti sering terputus di tengah flow.
+UDID_ARGS=()
+if command -v adb >/dev/null 2>&1; then
+  net_device=$(adb devices | awk '$2 == "device" && $1 ~ /:/ {print $1; exit}')
+  if [[ -n "${net_device:-}" ]]; then
+    UDID_ARGS=(--udid "$net_device")
+    echo "[run] memakai perangkat nirkabel $net_device"
+  fi
+fi
+
+exec maestro test "$flow" -e TICKET_QUERY="$TICKET_QUERY" "${UDID_ARGS[@]}" "$@"
