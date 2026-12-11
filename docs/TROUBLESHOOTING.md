@@ -102,3 +102,24 @@ Belum stabil: `flows/tickets/create_ticket.yaml` (TC-MOB-004).
 
 Menjalankan dengan dua koneksi nirkabel aktif: pilih eksplisit
 `TIXDESK_UDID=192.168.0.105:35209 ./scripts/run.sh <flow>`.
+
+## Tiket baru belum terlihat di antrean agent
+
+Tiket yang dibuat lewat `scripts/seed.py` langsung ada di database, tetapi daftar
+yang sudah dimuat aplikasi tidak menyegarkan diri sendiri. Akibatnya `claim.yaml`
+gagal menemukan judul tiket.
+
+Perbaikan di flow (bukan di aplikasi): tarik-untuk-menyegarkan sebelum mencari.
+
+```yaml
+- swipe:
+    start: "50%,35%"
+    end: "50%,75%"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: ".*${TICKET_QUERY}.*"
+    timeout: 25000
+```
+
+Swipe dimulai di tengah layar agar tidak dianggap gesture Home. Setelah perbaikan
+ini, `claim.yaml` lulus pada tiket seed yang baru dibuat.
