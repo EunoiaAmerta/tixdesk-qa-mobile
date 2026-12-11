@@ -1,19 +1,14 @@
 # Daftar tiket End User — memakai data seed API (scripts/seed.py).
 # Judul tiket diambil dari .seed/latest.json oleh run.sh (TICKET_QUERY).
+#
+# Catatan: TIDAK memakai scrollUntilVisible. Pada perangkat dengan gesture
+# navigation, swipe dari tepi bawah dianggap gesture "Home" sehingga aplikasi
+# tertutup di tengah flow. Dengan 3 tiket seed, judul sudah tampil tanpa scroll.
 appId: com.tixdesk.app
 ---
 - runFlow: ../../subflows/session-user.yaml
-# "View all" bisa berada di bawah lipatan layar, jadi dicari dulu.
-- scrollUntilVisible:
-    element: "View all"
-    direction: DOWN
-    timeout: 20000
 - tapOn: "View all"
 - extendedWaitUntil:
     visible: "Search tickets.*"
     timeout: 25000
-- scrollUntilVisible:
-    element: ${TICKET_QUERY}
-    direction: DOWN
-    timeout: 40000
 - assertVisible: ${TICKET_QUERY}
