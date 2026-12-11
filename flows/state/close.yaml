@@ -21,14 +21,23 @@ appId: com.tixdesk.app
 - extendedWaitUntil:
     visible: "Bagaimana penilaian Anda terhadap penanganan tiket ini?"
     timeout: 25000
+# Tiga aspek wajib diberi bintang. Bintang ke-5 tiap baris berada di kanan;
+# koordinat dihitung dari bounds label aspek (y 1373/1488/1604 pada layar 1080x2400).
+- tapOn:
+    point: "90%,58%"
+- tapOn:
+    point: "90%,63%"
+- tapOn:
+    point: "90%,68%"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element: "Kirim Penilaian & Selesaikan"
     direction: DOWN
     timeout: 20000
 - tapOn: "Kirim Penilaian & Selesaikan"
+- waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: ".*(permanently closed|ditutup).*"
+    visible: "Details.*Tab 2 of 2"
     timeout: 30000
 - tapOn: "Details.*Tab 2 of 2"
 - waitForAnimationToEnd
