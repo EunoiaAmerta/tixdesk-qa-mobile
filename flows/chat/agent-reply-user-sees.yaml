@@ -21,6 +21,11 @@ appId: com.tixdesk.app
     timeout: 25000
 
 # Pindah ke peran End User dan pastikan balasan terlihat.
+# Kembali ke Agent Console dulu: subflow logout memerlukan tab Account.
+- tapOn: "Back"
+- extendedWaitUntil:
+    visible: "(Agent Console|Lead Agent Console)"
+    timeout: 20000
 - runFlow: ../../subflows/session-user.yaml
 - launchApp
 - extendedWaitUntil:
