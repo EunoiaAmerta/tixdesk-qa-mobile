@@ -12,5 +12,9 @@ appId: com.tixdesk.app
     timeout: 20000
 - eraseText: 20
 - inputText: "QA cross-division"
-- waitForAnimationToEnd
-- assertNotVisible: ".*QA cross-division.*"
+# Catatan: teks yang diketik ke kotak cari juga terlihat oleh Maestro, jadi
+# "assertNotVisible" pada kata kunci itu selalu gagal. Penanda yang benar adalah
+# keadaan daftar kosong.
+- extendedWaitUntil:
+    visible: ".*(No tickets in queue|New tickets will appear here).*"
+    timeout: 20000
