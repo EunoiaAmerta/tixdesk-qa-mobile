@@ -1,0 +1,16 @@
+# TC-MOB-023/024 — Isolasi divisi: agent hanya melihat tiket divisinya.
+# Kontrol: pencarian tiket divisi sendiri harus berhasil (membuktikan kotak cari
+# benar-benar berfungsi), lalu tiket divisi lain harus TIDAK muncul.
+appId: com.tixdesk.app
+---
+- runFlow: ../../subflows/fresh-agent.yaml
+- assertVisible: "(Agent Console|Lead Agent Console)"
+- tapOn: "Search tickets or help articles"
+- inputText: "MOB-SEED"
+- extendedWaitUntil:
+    visible: ".*MOB-SEED.*"
+    timeout: 20000
+- eraseText: 20
+- inputText: "QA cross-division"
+- waitForAnimationToEnd
+- assertNotVisible: ".*QA cross-division.*"
