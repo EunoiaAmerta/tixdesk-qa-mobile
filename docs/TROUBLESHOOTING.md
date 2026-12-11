@@ -45,3 +45,22 @@ maestro test --no-reinstall-driver    # hindari pemasangan ulang driver tiap run
 
 Jika masih putus: ganti kabel/port USB (hindari hub), matikan mode hemat daya
 perangkat, dan tambahkan retry di CI.
+
+## Jebakan saat menyusun flow tiket (11 Des 2026)
+
+| Gejala | Sebab | Tindakan |
+|---|---|---|
+| `INSTALL_FAILED_INSUFFICIENT_STORAGE` saat Maestro mulai | penyimpanan HP 100% (sisa <1 GB); Maestro memasang driver APK tiap run | kosongkan ≥2 GB di HP |
+| Selector form tiket tidak ketemu (`e.g. Cannot log in to ERP`) | placeholder berbeda antar versi APK | baca label asli dengan `maestro studio`, jangan menyalin dari repo lain |
+| Setelah `pressKey: Back`, layar jadi home screen | Back di dashboard End User keluar dari aplikasi | jangan pakai Back untuk menutup dialog; pakai `tapOn` tombol Cancel |
+| Hierarki menampilkan panel USB / home screen | dialog sistem (USB, notifikasi) merebut fokus | cabut-pasang kabel dengan mode "File transfer", matikan notifikasi USB, jalankan `adb shell wm dismiss-keyguard` |
+| `device '...' not found` di akhir run | kabel/port USB tidak stabil | ganti kabel/port, hindari hub, `adb reconnect` |
+
+Urutan cek cepat sebelum run:
+
+```bash
+adb devices                 # harus 'device', bukan 'offline'
+adb shell df -h /data       # sisakan >2 GB
+adb shell svc power stayon usb
+adb shell wm dismiss-keyguard
+```

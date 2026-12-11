@@ -1,4 +1,0 @@
-appId: com.tixdesk.app
----
-- runFlow: ../../subflows/session-user.yaml
-- assertVisible: "___probe_dashboard___"
