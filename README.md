@@ -150,3 +150,33 @@ TIXDESK_UDID=192.168.0.105:35209 ./scripts/run.sh flows/tickets/list.yaml
   Services nyata + dua perangkat).
 - Label layar beranda belum diverifikasi; flow login hanya memastikan `SIGN IN`
   tidak lagi terlihat setelah login.
+
+
+## Laporan hasil uji
+
+`scripts/report.sh` menjalankan sekumpulan flow lalu menghasilkan JUnit XML dan
+ringkasan Markdown yang bisa dibaca manusia.
+
+```fish
+./scripts/report.sh                       # suite di scripts/suite.txt
+./scripts/report.sh flows/chat            # folder tertentu
+./scripts/report.sh flows/state/claim.yaml
+```
+
+Keluaran: `reports/junit-<stamp>.xml` dan `reports/summary-<stamp>.md`
+(total, lulus, gagal, tabel per flow).
+
+## CI
+
+Dua job di `.github/workflows/mobile.yml`:
+
+- **validate** — selalu jalan, tanpa rahasia: memeriksa YAML sah, `appId` cocok
+  dengan `config.yaml`, dan semua `runFlow` menunjuk berkas yang ada.
+- **emulator** — hanya pada `workflow_dispatch` bila secret `APK_URL` tersedia;
+  memasang APK, menjalankan flow, dan mengunggah `reports/` sebagai artefak.
+
+Validasi lokal tanpa GitHub:
+
+```fish
+python scripts/validate_flows.py
+```
