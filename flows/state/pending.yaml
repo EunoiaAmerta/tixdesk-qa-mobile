@@ -20,7 +20,7 @@ appId: com.tixdesk.app
 - waitForAnimationToEnd
 - tapOn: "Set to Pending"
 - waitForAnimationToEnd
-- tapOn: ".*(Yes, Pending|Yes, Set).*"
+- tapOn: "Yes, Set Pending"
 - extendedWaitUntil:
     visible: "STATUS: PENDING"
     timeout: 25000
