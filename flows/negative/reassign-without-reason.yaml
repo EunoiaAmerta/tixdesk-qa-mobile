@@ -25,9 +25,9 @@ appId: com.tixdesk.app
 # Ketukan pertama membuka dropdown divisi; ketukan kedua (index 1) memilih opsi.
 - tapOn: "Finance Support"
 - waitForAnimationToEnd
+# Opsi dropdown berada di y1529-1655 pada 1080x2400 -> 51%,66%.
 - tapOn:
-    text: "Finance Support"
-    index: 1
+    point: "51%,66%"
 - waitForAnimationToEnd
 - tapOn: "Reassign"
 - waitForAnimationToEnd
