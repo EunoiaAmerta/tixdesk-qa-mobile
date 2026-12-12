@@ -1,0 +1,26 @@
+# TC-MOB-011 — Agent menunda tiket (Pending).
+# Aksi ada di tab Details setelah digulir: "Set to Pending".
+appId: com.tixdesk.app
+---
+- runFlow: ../../subflows/fresh-agent.yaml
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000
+- tapOn: "Details.*Tab 2 of 2"
+- swipe:
+    start: "50%,55%"
+    end: "50%,25%"
+- swipe:
+    start: "50%,55%"
+    end: "50%,25%"
+- waitForAnimationToEnd
+- tapOn: "Set to Pending"
+- waitForAnimationToEnd
+- tapOn: ".*(Yes, Pending|Yes, Set).*"
+- extendedWaitUntil:
+    visible: "STATUS: PENDING"
+    timeout: 25000
