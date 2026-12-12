@@ -1,0 +1,26 @@
+# TC-MOB-013 — Agent melanjutkan tiket Pending kembali ke In Progress.
+# Prasyarat: tiket berstatus Pending (flows/state/pending.yaml).
+appId: com.tixdesk.app
+---
+- runFlow: ../../subflows/fresh-agent.yaml
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000
+- tapOn: "Details.*Tab 2 of 2"
+- swipe:
+    start: "50%,55%"
+    end: "50%,25%"
+- swipe:
+    start: "50%,55%"
+    end: "50%,25%"
+- waitForAnimationToEnd
+- tapOn: "Resume Ticket.*"
+- waitForAnimationToEnd
+- tapOn: ".*Yes, Resume.*"
+- extendedWaitUntil:
+    visible: ".*STATUS: IN PROGRESS.*"
+    timeout: 25000

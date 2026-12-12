@@ -36,6 +36,7 @@ appId: com.tixdesk.app
     visible: "Yes, Set Pending"
     timeout: 15000
 - tapOn: "Yes, Set Pending"
+# Penanda status Pending yang paling andal: aksi "Resume Ticket" muncul di Details.
 - extendedWaitUntil:
-    visible: ".*STATUS: PENDING.*"
+    visible: ".*Resume Ticket.*"
     timeout: 25000
