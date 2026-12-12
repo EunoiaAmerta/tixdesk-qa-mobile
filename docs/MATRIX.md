@@ -28,9 +28,9 @@ bukan dihapus.
 | TC-MOB-008 | Ticket List | Pembaruan data antrean tiket dengan gesture tarik ke bawah (Pull-to-Refresh) | Pass | belum dibuat |
 | TC-MOB-009 | Ticket List | Isolasi antrean tiket divisi kerja pada antarmuka staf agen | Pass | `flows/division/isolation-agent.yaml` — **lulus di perangkat** |
 | TC-MOB-010 | State Machine | Staf agen mengklaim tiket Open divisinya menjadi In Progress | Pass | `flows/state/claim.yaml` — **lulus di perangkat** |
-| TC-MOB-011 | State Machine | Staf agen menunda tiket (Pending) setelah mengirim pesan klarifikasi publik | Pass | belum dibuat |
+| TC-MOB-011 | State Machine | Staf agen menunda tiket (Pending) setelah mengirim pesan klarifikasi publik | Pass | `flows/state/pending.yaml` — **lulus di perangkat** |
 | TC-MOB-012 | State Machine | Penolakan aksi pending jika pesan obrolan publik terakhir dikirim oleh klien | Pass | belum dibuat |
-| TC-MOB-013 | State Machine | Staf agen melanjutkan kembali penanganan tiket yang tertunda (Resume) | Pass | belum dibuat |
+| TC-MOB-013 | State Machine | Staf agen melanjutkan kembali penanganan tiket yang tertunda (Resume) | Pass | `flows/state/resume.yaml` — **lulus di perangkat** |
 | TC-MOB-014 | State Machine | Staf agen menyelesaikan penanganan tiket In Progress (Resolve) | Pass | `flows/state/resolve.yaml` — **lulus di perangkat** |
 | TC-MOB-015 | State Machine | Klien mengajukan banding (Reopen) pada tiket yang telah diselesaikan agen | Pass | `flows/state/reopen.yaml` — **lulus di perangkat** |
 | TC-MOB-016 | State Machine | Klien menyetujui hasil perbaikan dan menutup tiket secara permanen (Close) | Pass | `flows/state/close.yaml` — **lulus di perangkat (3.2.0)** |
@@ -40,8 +40,8 @@ bukan dihapus.
 | TC-MOB-020 | Chat | Isolasi Catatan Internal agar tidak bocor ke antarmuka klien pelapor | Pass | `flows/chat/user-cannot-see-internal-note.yaml` — **lulus di perangkat** |
 | TC-MOB-021 | Chat | Tampilan indikator pengetikan real-time (Typing Indicator) SignalR | Pass | belum dibuat |
 | TC-MOB-022 | Chat | Pratinjau berkas lampiran PDF langsung di dalam aplikasi Android | Pass | `# SKIP` — BUG-012 |
-| TC-MOB-023 | Division Routing | Pemindahan tiket ke divisi lain melalui Reassign Bottom Sheet | Pass | belum dibuat |
-| TC-MOB-024 | Division Routing | Validasi kewajiban pengisian alasan mutasi pada form pemindahan divisi | Pass | belum dibuat |
+| TC-MOB-023 | Division Routing | Pemindahan tiket ke divisi lain melalui Reassign Bottom Sheet | Unverified | `flows/division/reassign.yaml` jalan, tetapi API tetap menunjukkan divisi lama |
+| TC-MOB-024 | Division Routing | Validasi kewajiban pengisian alasan mutasi pada form pemindahan divisi | Pass | `flows/negative/reassign-without-reason.yaml` — **lulus (ditolak)** |
 
 
 ## Flow chat yang sudah berjalan di perangkat
@@ -54,3 +54,13 @@ Flow chat tambahan yang terbukti berjalan di perangkat:
 | `flows/chat/agent-internal-note.yaml` | Agent menyalakan sakelar `Catatan Internal`, mengirim catatan, catatan tampil |
 | `flows/chat/agent-reply-user-sees.yaml` | Agent membalas pesan biasa pada tiket |
 | `flows/chat/user-sees-agent-reply.yaml` | End User melihat balasan agent yang sama (mulai dari `clearState`) |
+
+
+## Flow negatif yang lulus di perangkat
+
+| Flow | Yang dibuktikan |
+|---|---|
+| `flows/negative/empty-message.yaml` | Tombol `Send message` tidak muncul saat kotak isian kosong |
+| `flows/negative/reopen-absent-on-open.yaml` | Tiket Open tidak punya aksi `Reopen Ticket` / `Close Ticket` |
+| `flows/negative/close-without-rating.yaml` | Submit CSAT tanpa bintang ditolak (lembar tetap terbuka) |
+| `flows/negative/reassign-without-reason.yaml` | Reassign tanpa alasan ditolak (bottom sheet tetap terbuka) |

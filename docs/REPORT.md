@@ -67,6 +67,15 @@ TIXDESK_UDID=192.168.0.105:5555 ./scripts/run.sh flows/chat/locked-resolved.yaml
 
 ## Angka
 
-- 16 flow lulus di perangkat fisik
+- 22 flow lulus di perangkat fisik (termasuk empat flow negatif)
 - 1 kasus berbukti gagal (TC-MOB-018)
 - 3 kasus tertahan fitur (BUG-008, BUG-009, BUG-012)
+- 1 flow belum tervalidasi: reassign positif (submit tidak mengubah divisi di API)
+
+## Tambahan terbaru
+
+- `scripts/report.sh` + `scripts/summary.py`: JUnit XML dan ringkasan Markdown.
+- CI dua job: `validate` (selalu jalan, tanpa rahasia) dan `emulator` (opsional).
+- Flow negatif: pesan kosong, close tanpa rating, reopen pada tiket Open, reassign
+  tanpa alasan.
+- `docs/CASE_STUDY.md`: studi kasus temuan chat Closed tidak terkunci.
