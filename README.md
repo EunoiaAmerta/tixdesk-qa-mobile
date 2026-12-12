@@ -12,26 +12,42 @@ Otomasi pengujian **TixDesk Mobile** (Flutter, `com.tixdesk.app`) memakai
 
 ## Status
 
-Fondasi selesai: CLI terpasang, struktur flow, subflow login bersama, dua flow
-login (sukses & gagal), matriks 24 kasus, dan CI. **Belum pernah dijalankan ke
-perangkat** — mesin pengembangan belum punya Android SDK/emulator.
+**Berjalan di perangkat fisik**, bukan hanya tersusun. Aplikasi `com.tixdesk.app`
+versi **3.2.0+8**, Samsung SM-S911B lewat ADB nirkabel.
+
+- **22 flow lulus** di perangkat (termasuk empat flow negatif)
+- **1 kasus berbukti gagal**: chat tiket `Closed` tidak terkunci (TC-MOB-018)
+- **1 flow diblokir**: reassign positif — ambiguitas selector, butuh `testID`
+- **3 kasus tertahan fitur**: BUG-008 (lampiran), BUG-009 (badge internal), BUG-012 (pratinjau PDF)
+
+Rincian: [`docs/REPORT.md`](docs/REPORT.md) · Matriks kasus: [`docs/MATRIX.md`](docs/MATRIX.md) ·
+Studi kasus bug: [`docs/CASE_STUDY.md`](docs/CASE_STUDY.md).
 
 ## Prasyarat
 
 - JDK 17+ (sudah: OpenJDK 21)
 - Maestro CLI 2.x — `curl -Ls "https://get.maestro.mobile.dev" | bash`
-- Emulator (AVD API 34) atau perangkat fisik dengan USB debugging
-- APK debug/staging TixDesk
+- Perangkat fisik Android (disarankan) atau emulator AVD API 34
+- APK debug TixDesk — build arm64 untuk HP, `--target-platform android-x64` untuk emulator
 - Akun uji Agent & End User di backend **non-produksi**
 
 ## Menjalankan
 
 ```bash
 cp .env.example .env      # isi 4 kunci: MAESTRO_USER_* dan MAESTRO_AGENT_*
-./scripts/run.sh                                  # login sukses
-./scripts/run.sh flows/auth/login-failure.yaml    # login gagal
-maestro studio                                    # inspeksi elemen di perangkat
+
+# data uji lewat REST API (bukan UI), lalu jalankan flow
+./scripts/run.sh seed --count 3
+./scripts/run.sh flows/tickets/list.yaml
+TIXDESK_UDID=192.168.0.105:5555 ./scripts/run.sh flows/state/claim.yaml
+
+# laporan JUnit + ringkasan Markdown
+./scripts/report.sh
 ```
+
+Butuh menelusuri elemen? **`maestro studio` sudah tidak ada di CLI 2.13.0**;
+gunakan aplikasi desktop [Maestro Studio](https://studio.maestro.dev) — lihat
+[`docs/STUDIO.md`](docs/STUDIO.md).
 
 Isi `.env` tanpa tanda kutip dan tanpa spasi di sekitar `=`:
 
@@ -49,14 +65,26 @@ ada akun yang ditulis di repositori.
 ## Struktur
 
 ```
-config.yaml            appId global (com.tixdesk.app)
-subflows/login.yaml    login bersama, dipanggil flow lain
-flows/auth/            login sukses & gagal (TC-MOB-001, 002)
-flows/tickets/         Fase 2
-flows/state/           Fase 3
-flows/chat/            Fase 2
-docs/MATRIX.md         24 kasus → flow / SKIP + bug ID
-docs/TROUBLESHOOTING.md
+config.yaml                  appId global (com.tixdesk.app)
+subflows/                    login, logout, session-user/agent
+subflows/fresh-user.yaml     clearState + login ulang (peran pasti)
+subflows/fresh-agent.yaml    idem untuk Agent
+flows/auth/                  login sukses & gagal
+flows/tickets/               daftar + buat tiket
+flows/state/                 claim, pending, resume, resolve, reopen, close
+flows/chat/                  kirim pesan, balasan, catatan internal, penguncian
+flows/division/              isolasi antrean + reassign
+flows/negative/              pesan kosong, close tanpa rating, reopen pada Open
+scripts/run.sh               runner utama (env, UDID, seed)
+scripts/report.sh            JUnit + ringkasan Markdown
+scripts/seed.py              data uji lewat REST API
+scripts/wifi-adb.sh          helper ADB nirkabel
+scripts/validate_flows.py    validasi statis untuk CI
+docs/REPORT.md               rekap hasil + temuan
+docs/MATRIX.md               24 kasus → flow / SKIP + bug ID
+docs/CASE_STUDY.md           studi kasus bug chat Closed
+docs/STUDIO.md               panduan Maestro Studio
+docs/TROUBLESHOOTING.md      jebakan selector, sesi, perangkat
 ```
 
 ## Konvensi
@@ -66,7 +94,15 @@ docs/TROUBLESHOOTING.md
 3. **Bug terbuka ditandai `# SKIP` + bug ID**, bukan dihapus.
 4. **Satu flow = satu kasus TC**, nama file mencerminkan TC-nya di `docs/MATRIX.md`.
 5. Selector memakai teks yang benar-benar ada di aplikasi (`Email`, `Password`,
-   `SIGN IN`), bukan tebakan.
+   `SIGN IN`), bukan tebakan. Elemen tanpa teks (FAB, kotak isian kosong) diukur
+   dari `uiautomator dump`, bukan ditebak persennya.
+6. **Peran pasti, bukan sisa sesi.** Flow yang butuh peran tertentu memakai
+   `fresh-user.yaml` / `fresh-agent.yaml` (`clearState` + login ulang), karena
+   sesi run sebelumnya membuat `session-agent` diam-diam terlewat.
+7. **Setelah `clearState`, tunggu `SIGN IN`** sebelum memanggil subflow login.
+8. **`assertNotVisible` tidak berlaku untuk teks yang baru diketik** — kata kunci
+   itu sendiri terlihat di kotak isian/pencarian; asersikan keadaan lain
+   (mis. "No tickets in queue").
 
 ## Alur kerja dua mesin
 
@@ -130,7 +166,9 @@ menemukan port lewat mDNS.
 ### Memilih perangkat saat menjalankan flow
 
 `run.sh` otomatis memakai perangkat nirkabel (serial berisi `:`) bila ada.
-Kalau tersambung lebih dari satu (mis. `5555` dan `35209`), tentukan eksplisit:
+**Sisakan satu perangkat saja** — dua koneksi (`5555` dan `35209`) membuat `adb`
+gagal dengan `more than one device/emulator` dan Maestro Studio bisa memilih yang
+salah. Kalau perlu memilih eksplisit:
 
 ```bash
 TIXDESK_UDID=192.168.0.105:35209 ./scripts/run.sh flows/tickets/list.yaml
@@ -146,10 +184,14 @@ TIXDESK_UDID=192.168.0.105:35209 ./scripts/run.sh flows/tickets/list.yaml
 
 ## Batasan yang diketahui
 
+- **Reassign positif belum tervalidasi.** Memilih divisi menutup bottom sheet
+  lebih dulu (teks divisi muncul dua kali; dropdown tanpa `testID`), sehingga
+  tombol `Reassign` hilang. Validasi negatifnya (tanpa alasan) justru lulus.
+  Detail: [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md).
+- **Chat tiket Closed tidak terkunci** — temuan produk, bukan masalah flow.
 - Push notification FCM dan typing indicator SignalR tetap manual (butuh Play
   Services nyata + dua perangkat).
-- Label layar beranda belum diverifikasi; flow login hanya memastikan `SIGN IN`
-  tidak lagi terlihat setelah login.
+- Lampiran (BUG-008/BUG-012) dan badge catatan internal (BUG-009) belum diotomasi.
 
 
 ## Laporan hasil uji
