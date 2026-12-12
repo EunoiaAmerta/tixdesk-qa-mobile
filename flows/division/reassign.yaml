@@ -1,6 +1,9 @@
 # TC-MOB-023 — Agent memindahkan tiket ke divisi lain lewat bottom sheet.
-# Label dari uiautomator: "Transfer Division" -> sheet "Reassign Ticket Division",
-# opsi divisi ("Finance Support"), kolom "Reason for Reassignment *", tombol "Reassign".
+#
+# Catatan selector: teks "Finance Support" muncul DUA kali (nilai field dan opsi
+# dropdown), sehingga tap berbasis teks/koordinat rawan salah sasaran — koordinat
+# bergeser saat keyboard muncul dan bisa jatuh ke scrim (sheet tertutup).
+# Karena itu dipilih divisi yang namanya HANYA ada di dropdown: "General Support".
 appId: com.tixdesk.app
 ---
 - runFlow: ../../subflows/fresh-agent.yaml
@@ -12,7 +15,6 @@ appId: com.tixdesk.app
     visible: "Conversation.*Tab 1 of 2"
     timeout: 25000
 - tapOn: "Details.*Tab 2 of 2"
-# Riwayat status bertambah tiap run, jadi pakai scroll sampai elemen terlihat.
 - scrollUntilVisible:
     element: "Transfer Division"
     direction: DOWN
@@ -21,18 +23,14 @@ appId: com.tixdesk.app
 - extendedWaitUntil:
     visible: "Reassign Ticket Division"
     timeout: 20000
-# Ketukan pertama membuka dropdown divisi; ketukan kedua (index 1) memilih opsi.
-- tapOn: "Finance Support"
-- waitForAnimationToEnd
-# Opsi dropdown berada di y1529-1655 pada 1080x2400 -> 51%,66%.
-- tapOn:
-    point: "51%,66%"
+- tapOn: "General Support"
 - waitForAnimationToEnd
 - tapOn:
     text: "Reason for Reassignment.*"
-- inputText: "QA pemindahan divisi ${TICKET_QUERY}"
+- inputText: "QA pemindahan divisi"
 - hideKeyboard
 - tapOn: "Reassign"
 - extendedWaitUntil:
-    visible: ".*FINANCE SUPPORT.*"
-    timeout: 30000
+    notVisible: "Reassign Ticket Division"
+    timeout: 25000
+- assertVisible: ".*GENERAL SUPPORT.*"
