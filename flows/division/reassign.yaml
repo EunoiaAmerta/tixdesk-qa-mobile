@@ -23,6 +23,9 @@ appId: com.tixdesk.app
 - extendedWaitUntil:
     visible: "Reassign Ticket Division"
     timeout: 20000
+# Ketukan pada field membuka dropdown; "General Support" hanya ada di daftar opsi.
+- tapOn: "Finance Support"
+- waitForAnimationToEnd
 - tapOn: "General Support"
 - waitForAnimationToEnd
 - tapOn:
