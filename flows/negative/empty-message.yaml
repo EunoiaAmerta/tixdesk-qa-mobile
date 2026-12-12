@@ -1,0 +1,17 @@
+# Negatif — tanpa teks, tombol kirim tidak boleh muncul.
+# Tombol "Send message" hanya dirender setelah kotak isian berisi teks.
+appId: com.tixdesk.app
+---
+- runFlow: ../../subflows/fresh-user.yaml
+- launchApp
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 20000
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Write a reply..."
+    timeout: 25000
+- assertNotVisible: "Send message"

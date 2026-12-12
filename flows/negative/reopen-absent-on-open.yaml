@@ -1,0 +1,17 @@
+# Negatif — tiket Open tidak boleh punya aksi Reopen/Close.
+appId: com.tixdesk.app
+---
+- runFlow: ../../subflows/fresh-user.yaml
+- launchApp
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 20000
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000
+- assertNotVisible: "Reopen Ticket"
+- assertNotVisible: "Close Ticket"

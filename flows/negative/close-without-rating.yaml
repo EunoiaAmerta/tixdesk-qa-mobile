@@ -1,0 +1,23 @@
+# Negatif — menekan "Kirim Penilaian & Selesaikan" tanpa mengisi bintang harus
+# ditolak: lembar CSAT tetap terbuka (tombol disabled).
+appId: com.tixdesk.app
+---
+- runFlow: ../../subflows/fresh-user.yaml
+- launchApp
+- extendedWaitUntil:
+    visible: "Ticket Dashboard"
+    timeout: 20000
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Close Ticket"
+    timeout: 25000
+- tapOn: "Close Ticket"
+- extendedWaitUntil:
+    visible: "Bagaimana penilaian Anda terhadap penanganan tiket ini?"
+    timeout: 25000
+- tapOn: "Kirim Penilaian & Selesaikan"
+- waitForAnimationToEnd
+- assertVisible: "Bagaimana penilaian Anda terhadap penanganan tiket ini?"
