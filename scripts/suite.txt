@@ -1,10 +1,19 @@
-# Suite dasar yang lulus di perangkat fisik (urutan penting: state machine dulu).
+# Urutan penting: state machine bergerak maju, jadi satu tiket seed melewati
+# claim -> pending -> resume -> resolve -> reopen -> close.
 flows/auth/login-success.yaml
 flows/auth/login-failure.yaml
 flows/tickets/list.yaml
 flows/tickets/create_ticket.yaml
 flows/state/claim.yaml
+flows/state/pending.yaml
+flows/state/resume.yaml
 flows/state/resolve.yaml
+flows/state/reopen.yaml
+flows/state/close.yaml
 flows/chat/user-send-message.yaml
 flows/chat/agent-internal-note.yaml
+flows/chat/user-cannot-see-internal-note.yaml
 flows/chat/locked-resolved.yaml
+flows/division/isolation-agent.yaml
+flows/negative/empty-message.yaml
+flows/negative/reopen-absent-on-open.yaml
