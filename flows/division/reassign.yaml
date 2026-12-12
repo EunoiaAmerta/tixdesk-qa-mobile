@@ -1,0 +1,34 @@
+# TC-MOB-023 — Agent memindahkan tiket ke divisi lain lewat bottom sheet.
+# Label dari uiautomator: "Transfer Division" -> sheet "Reassign Ticket Division",
+# opsi divisi ("Finance Support"), kolom "Reason for Reassignment *", tombol "Reassign".
+appId: com.tixdesk.app
+---
+- runFlow: ../../subflows/fresh-agent.yaml
+- tapOn:
+    text: "View all"
+    optional: true
+- tapOn: ".*${TICKET_QUERY}.*"
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000
+- tapOn: "Details.*Tab 2 of 2"
+- swipe:
+    start: "50%,55%"
+    end: "50%,25%"
+- swipe:
+    start: "50%,55%"
+    end: "50%,25%"
+- waitForAnimationToEnd
+- tapOn: "Transfer Division"
+- extendedWaitUntil:
+    visible: "Reassign Ticket Division"
+    timeout: 20000
+- tapOn: "Finance Support"
+- tapOn:
+    text: "Reason for Reassignment.*"
+- inputText: "QA pemindahan divisi ${TICKET_QUERY}"
+- hideKeyboard
+- tapOn: "Reassign"
+- extendedWaitUntil:
+    visible: ".*FINANCE SUPPORT.*"
+    timeout: 30000
