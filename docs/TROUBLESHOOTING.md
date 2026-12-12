@@ -195,3 +195,25 @@ kotak isian hilang, dan hanya tersisa `Reopen Ticket` / `Close Ticket`.
 Perbedaan ini bertentangan dengan ekspektasi TC-MOB-018 (penguncian permanen
 ruang obrolan saat Closed), jadi dicatat sebagai kandidat bug produk — bukan
 kegagalan flow. Bukti hierarki: `/tmp/u6.xml` (dump pada sesi uji).
+
+## Reassign Bottom Sheet: sheet tertutup saat memilih divisi
+
+Gejala: setelah `Transfer Division`, memilih opsi divisi (baik lewat teks
+`Finance Support`, `index: 1`, maupun koordinat `51%,66%`) membuat seluruh bottom
+sheet hilang, lalu tombol `Reassign` tidak ditemukan. Verifikasi API menunjukkan
+divisi **tidak berubah**.
+
+Penyebab yang terbukti dari dump hierarki:
+
+- teks `Finance Support` muncul **dua kali** (nilai field dan opsi dropdown),
+  sehingga selector berbasis teks memilih node yang salah;
+- dropdown dirender sebagai daftar yang posisinya bergeser ketika keyboard atau
+  riwayat status bertambah, sehingga koordinat hasil dump lama bisa jatuh ke
+  `Dismiss`/scrim dan menutup sheet.
+
+Yang **sudah** berhasil diverifikasi hanya validasi negatifnya
+(`flows/negative/reassign-without-reason.yaml`: tanpa alasan, sheet tetap terbuka).
+
+Perbaikan yang disarankan untuk flow positif: minta tim aplikasi menambahkan
+`testID`/semantic id untuk opsi divisi dan tombol `Reassign`, lalu ganti selector
+koordinat dengan id tersebut.

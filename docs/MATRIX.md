@@ -40,7 +40,7 @@ bukan dihapus.
 | TC-MOB-020 | Chat | Isolasi Catatan Internal agar tidak bocor ke antarmuka klien pelapor | Pass | `flows/chat/user-cannot-see-internal-note.yaml` — **lulus di perangkat** |
 | TC-MOB-021 | Chat | Tampilan indikator pengetikan real-time (Typing Indicator) SignalR | Pass | belum dibuat |
 | TC-MOB-022 | Chat | Pratinjau berkas lampiran PDF langsung di dalam aplikasi Android | Pass | `# SKIP` — BUG-012 |
-| TC-MOB-023 | Division Routing | Pemindahan tiket ke divisi lain melalui Reassign Bottom Sheet | Unverified | `flows/division/reassign.yaml` jalan, tetapi API tetap menunjukkan divisi lama |
+| TC-MOB-023 | Division Routing | Pemindahan tiket ke divisi lain melalui Reassign Bottom Sheet | Blocked | Bottom sheet tertutup saat memilih opsi divisi; API tetap divisi lama — perlu perbaikan selector/widget |
 | TC-MOB-024 | Division Routing | Validasi kewajiban pengisian alasan mutasi pada form pemindahan divisi | Pass | `flows/negative/reassign-without-reason.yaml` — **lulus (ditolak)** |
 
 
