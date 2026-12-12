@@ -1,0 +1,10 @@
+# Suite dasar yang lulus di perangkat fisik (urutan penting: state machine dulu).
+flows/auth/login-success.yaml
+flows/auth/login-failure.yaml
+flows/tickets/list.yaml
+flows/tickets/create_ticket.yaml
+flows/state/claim.yaml
+flows/state/resolve.yaml
+flows/chat/user-send-message.yaml
+flows/chat/agent-internal-note.yaml
+flows/chat/locked-resolved.yaml
