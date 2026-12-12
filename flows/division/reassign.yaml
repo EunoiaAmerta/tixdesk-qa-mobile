@@ -23,7 +23,13 @@ appId: com.tixdesk.app
 - extendedWaitUntil:
     visible: "Reassign Ticket Division"
     timeout: 20000
+# Ketukan pertama membuka dropdown divisi; ketukan kedua (index 1) memilih opsi.
 - tapOn: "Finance Support"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Finance Support"
+    index: 1
+- waitForAnimationToEnd
 - tapOn:
     text: "Reason for Reassignment.*"
 - inputText: "QA pemindahan divisi ${TICKET_QUERY}"
