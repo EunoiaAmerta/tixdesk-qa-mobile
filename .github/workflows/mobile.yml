@@ -36,7 +36,7 @@ jobs:
   emulator:
     name: Flow di emulator
     needs: validate
-    if: ${{ github.event_name == 'workflow_dispatch' && secrets.APK_URL != '' }}
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
