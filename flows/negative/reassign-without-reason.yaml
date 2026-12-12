@@ -11,13 +11,11 @@ appId: com.tixdesk.app
     visible: "Conversation.*Tab 1 of 2"
     timeout: 25000
 - tapOn: "Details.*Tab 2 of 2"
-- swipe:
-    start: "50%,55%"
-    end: "50%,25%"
-- swipe:
-    start: "50%,55%"
-    end: "50%,25%"
-- waitForAnimationToEnd
+# Riwayat status bertambah tiap run, jadi pakai scroll sampai elemen terlihat.
+- scrollUntilVisible:
+    element: "Transfer Division"
+    direction: DOWN
+    timeout: 20000
 - tapOn: "Transfer Division"
 - extendedWaitUntil:
     visible: "Reassign Ticket Division"
