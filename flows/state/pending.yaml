@@ -1,5 +1,6 @@
-# TC-MOB-011 — Agent menunda tiket (Pending).
-# Aksi ada di tab Details setelah digulir: "Set to Pending".
+# TC-MOB-011 — Agent menunda tiket (Pending) SETELAH mengirim pesan klarifikasi publik.
+# Backend menolak Pending bila belum ada pesan publik dari agent (aturan TC-MOB-012),
+# jadi flow ini mengirim pesan lebih dulu.
 appId: com.tixdesk.app
 ---
 - runFlow: ../../subflows/fresh-agent.yaml
@@ -10,6 +11,18 @@ appId: com.tixdesk.app
 - extendedWaitUntil:
     visible: "Conversation.*Tab 1 of 2"
     timeout: 25000
+
+# 1. Kirim pesan publik (klarifikasi) lebih dulu.
+- tapOn: "Write a reply..."
+- waitForAnimationToEnd
+- inputText: "Mohon konfirmasi ${TICKET_QUERY}"
+- waitForAnimationToEnd
+- tapOn: "Send message"
+- extendedWaitUntil:
+    visible: ".*Mohon konfirmasi ${TICKET_QUERY}.*"
+    timeout: 25000
+
+# 2. Pindah ke Details, gulir ke aksi, lalu Pending.
 - tapOn: "Details.*Tab 2 of 2"
 - swipe:
     start: "50%,55%"
@@ -19,8 +32,10 @@ appId: com.tixdesk.app
     end: "50%,25%"
 - waitForAnimationToEnd
 - tapOn: "Set to Pending"
-- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Yes, Set Pending"
+    timeout: 15000
 - tapOn: "Yes, Set Pending"
 - extendedWaitUntil:
-    visible: "STATUS: PENDING"
+    visible: ".*STATUS: PENDING.*"
     timeout: 25000
